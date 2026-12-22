@@ -1,0 +1,1 @@
+package com.swiggyclone.feature.search.api.domain.model

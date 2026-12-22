@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "13 · Icons & imagery" / Icon/dineout. 24dp outline, black; tint at use. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M7 3V11V21M5 3V7C5 7.53043 5.21071 8.03914 5.58579 8.41421C5.96086 8.78929 6.46957 9 7 9C7.53043 9 8.03914 8.78929 8.41421 8.41421C8.78929 8.03914 9 7.53043 9 7V3M17 3C15 3 14 6 14 9C14 12 15 12 17 12V21"
+        android:strokeWidth="2"
+        android:strokeColor="#FF02060C"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

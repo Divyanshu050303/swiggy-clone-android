@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "13 · Icons & imagery" / Icon/menu-book. 24dp outline, black; tint at use. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M13 6C13 5.46957 12.7893 4.96086 12.4142 4.58579C12.0391 4.21071 11.5304 4 11 4H4V18H11C11.5304 18 12.0391 18.2107 12.4142 18.5858C12.7893 18.9609 13 19.4696 13 20M13 6V20M13 6C13 5.46957 13.2107 4.96086 13.5858 4.58579C13.9609 4.21071 14.4696 4 15 4H20V18H15C14.4696 18 13.9609 18.2107 13.5858 18.5858C13.2107 18.9609 13 19.4696 13 20"
+        android:strokeWidth="2"
+        android:strokeColor="#FF02060C"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

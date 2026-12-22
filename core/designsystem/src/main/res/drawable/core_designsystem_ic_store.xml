@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "13 · Icons & imagery" / Icon/store. 24dp outline, black; tint at use. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M10 20H4V9L5 4H19L20 9V20H14M4 9C4.27365 9.41255 4.64515 9.75097 5.08136 9.98507C5.51757 10.2192 6.00494 10.3417 6.5 10.3417C6.99506 10.3417 7.48243 10.2192 7.91864 9.98507C8.35485 9.75097 8.72635 9.41255 9 9C9 9.79565 9.31607 10.5587 9.87868 11.1213C10.4413 11.6839 11.2044 12 12 12C12.7956 12 13.5587 11.6839 14.1213 11.1213C14.6839 10.5587 15 9.79565 15 9C15.2737 9.41255 15.6452 9.75097 16.0814 9.98507C16.5176 10.2192 17.0049 10.3417 17.5 10.3417C17.9951 10.3417 18.4824 10.2192 18.9186 9.98507C19.3548 9.75097 19.7263 9.41255 20 9M10 20H14M10 20V15H14V20"
+        android:strokeWidth="2"
+        android:strokeColor="#FF02060C"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

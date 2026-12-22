@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "13 · Icons & imagery" / Icon/wifi-off. 24dp outline, black; tint at use. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M2 8.8C3.2467 7.70719 4.66594 6.82861 6.2 6.2M10.7 5.1C12.7363 4.91398 14.7891 5.14624 16.7323 5.78252C18.6755 6.4188 20.4681 7.44565 22 8.8M5 12.5C6.42488 11.101 8.23597 10.1606 10.2 9.8M16.8 11C17.5969 11.3997 18.3368 11.9042 19 12.5M8.5 16C9.43464 15.0839 10.6912 14.5707 12 14.5707C13.3088 14.5707 14.5654 15.0839 15.5 16M3 3L21 21"
+        android:strokeWidth="2"
+        android:strokeColor="#FF02060C"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

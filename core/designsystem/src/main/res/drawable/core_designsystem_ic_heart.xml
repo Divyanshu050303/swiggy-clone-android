@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "13 · Icons & imagery" / Icon/heart. 24dp outline, black; tint at use. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12 20C12 20 5 15.6 3 11C3 9.95059 3.33019 8.92778 3.94379 8.07645C4.55739 7.22512 5.4233 6.58844 6.41886 6.25658C7.41442 5.92473 8.48916 5.91453 9.49084 6.22743C10.4925 6.54033 11.3704 7.16047 12 8C12.6296 7.16047 13.5075 6.54033 14.5092 6.22743C15.5108 5.91453 16.5856 5.92473 17.5811 6.25658C18.5767 6.58844 19.4426 7.22512 20.0562 8.07645C20.6698 8.92778 21 9.95059 21 11C19 15.6 12 20 12 20Z"
+        android:strokeWidth="2"
+        android:strokeColor="#FF02060C"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

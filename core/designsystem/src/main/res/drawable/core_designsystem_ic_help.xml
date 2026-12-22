@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "13 · Icons & imagery" / Icon/help. 24dp outline, black; tint at use. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+        android:strokeWidth="2"
+        android:strokeColor="#FF02060C"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M9.5 9C9.50157 8.54965 9.62476 8.10809 9.85656 7.72197C10.0884 7.33585 10.4202 7.01951 10.8169 6.80639C11.2136 6.59326 11.6606 6.49126 12.1105 6.51116C12.5604 6.53107 12.9966 6.67213 13.3729 6.91946C13.7493 7.16678 14.0519 7.51118 14.2487 7.91626C14.4455 8.32134 14.5292 8.77206 14.491 9.22079C14.4528 9.66952 14.2941 10.0996 14.0316 10.4656C13.7692 10.8316 13.4128 11.1199 13 11.3C12.3 11.6 12 12.2 12 13M12 17V17.5"
+        android:strokeWidth="2"
+        android:strokeColor="#FF02060C"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
