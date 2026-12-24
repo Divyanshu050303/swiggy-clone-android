@@ -34,11 +34,6 @@ import com.swiggyclone.core.designsystem.components.AppTagType
 import com.swiggyclone.core.designsystem.gradient.headerBackground
 import com.swiggyclone.core.designsystem.theme.AppTheme
 
-/**
- * Placeholder Home (Figma "31 · Home & discovery"): purple header with location + service tabs,
- * search, a cuisine rail, a restaurant-tile rail, a restaurant card and the bottom nav. Static sample
- * data only; the real screen comes with the home feature's domain/data layers.
- */
 @Composable
 fun HomeScreen(modifier: Modifier = Modifier) {
     val c = AppTheme.colors

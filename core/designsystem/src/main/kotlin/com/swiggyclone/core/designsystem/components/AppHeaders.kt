@@ -28,10 +28,6 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/**
- * Figma `Location header` (5:55): filled pin + label (Headline/Medium) + chevron, address line
- * (Body/Small) below, and a 36 dp avatar button. [onDark] switches to `text/on-dark` for the purple header.
- */
 @Composable
 fun AppLocationHeader(
     label: String,
@@ -67,7 +63,6 @@ fun AppLocationHeader(
     }
 }
 
-/** Figma `Section header` (5:66): Title/Large title + optional "See all" action (Label/Medium, `text/brand`). */
 @Composable
 fun AppSectionHeader(
     title: String,
@@ -83,10 +78,6 @@ fun AppSectionHeader(
     }
 }
 
-/**
- * Figma `Cuisine circle` (5:69) and its `Selected` variant (20:215): 80 dp round image + label.
- * Selected adds a 2.5 dp `border/brand` ring and a `text/brand` Label/Medium label.
- */
 @Composable
 fun AppCuisineCircle(
     label: String,
@@ -108,10 +99,6 @@ fun AppCuisineCircle(
     }
 }
 
-/**
- * Figma `Service tab` (20:166): 76 × 80 tab on the purple header, 16 dp top corners.
- * Selected = `header/tab-selected`; idle = white 8 %. 40 dp artwork + Label/Medium on-dark label.
- */
 @Composable
 fun AppServiceTab(
     label: String,
@@ -133,10 +120,6 @@ fun AppServiceTab(
     }
 }
 
-/**
- * Figma `Top app bar` (5:332): 56 dp, back arrow, Title/Medium title with optional Caption subtitle,
- * optional trailing action icon.
- */
 @Composable
 fun AppTopAppBar(
     title: String,

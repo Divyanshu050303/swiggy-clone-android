@@ -8,7 +8,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import com.swiggyclone.core.designsystem.catalog.DesignSystemCatalog
 import com.swiggyclone.core.designsystem.theme.AppTheme
 
-/** Dev-flavor-only activity that shows every design-system token and component. */
 class CatalogActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

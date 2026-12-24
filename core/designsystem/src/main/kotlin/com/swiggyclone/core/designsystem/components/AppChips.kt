@@ -22,13 +22,8 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/** Figma `Chip` › Kind. */
 enum class AppChipKind { Text, LeadingIcon, Dropdown }
 
-/**
- * Figma `Chip` (4:112): pill, 34 dp, Body/Small. Default = `bg/default` + `border/default`;
- * Selected = `brand/tint` + 1.5 dp `border/brand`, and a Text chip shows a close icon when selected.
- */
 @Composable
 fun AppChip(
     label: String,
@@ -57,13 +52,8 @@ fun AppChip(
     }
 }
 
-/** Figma `Tag` › Type. */
 enum class AppTagType { Bestseller, FreeDelivery, PureVeg, Bolt, Promoted }
 
-/**
- * Figma `Tag` (4:132): 18 dp, radius 8, Overline text. Colours per type:
- * Bestseller warning, Free delivery subtle + One icon, Pure veg success + leaf, Bolt brand + bolt, Promoted tertiary.
- */
 @Composable
 fun AppTag(type: AppTagType, modifier: Modifier = Modifier, label: String? = null, testTag: String = "tag") {
     val c = AppTheme.colors
@@ -85,7 +75,6 @@ fun AppTag(type: AppTagType, modifier: Modifier = Modifier, label: String? = nul
     }
 }
 
-/** Figma `One badge` (20:158): orange pill with "one" in Title/Small, white. */
 @Composable
 fun AppOneBadge(modifier: Modifier = Modifier, testTag: String = "one_badge") {
     val c = AppTheme.colors
@@ -94,10 +83,6 @@ fun AppOneBadge(modifier: Modifier = Modifier, testTag: String = "one_badge") {
     }
 }
 
-/**
- * Figma `Segmented toggle` (20:176): `bg/subtle` pill, 4 dp inset, selected segment `bg/default`
- * with `text/brand`; others `text/secondary`. Overline labels.
- */
 @Composable
 fun AppSegmentedToggle(
     options: List<String>,

@@ -9,7 +9,6 @@ import androidx.navigation.compose.rememberNavController
 import com.swiggyclone.navigation.AppNavHost
 import com.swiggyclone.navigation.AppViewModel
 
-/** Root composable: owns the NavController and reacts to the session ending (401 / refresh failure). */
 @Composable
 fun App(viewModel: AppViewModel = hiltViewModel()) {
     val navController = rememberNavController()

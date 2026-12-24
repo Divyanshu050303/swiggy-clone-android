@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark window background = dark/bg #0E1015 (Figma Color · Dark). -->
+
     <style name="Theme.SwiggyClone" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
     </style>

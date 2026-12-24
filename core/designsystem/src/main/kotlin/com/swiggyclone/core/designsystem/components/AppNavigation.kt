@@ -28,10 +28,8 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/** One destination in [AppBottomNav]. */
 data class AppBottomNavItem(val key: String, val label: String, @DrawableRes val icon: Int)
 
-/** The five Figma `Bottom navigation` tabs (Swiggy, Food, Instamart, Dineout, Scenes). */
 val DefaultBottomNavItems: List<AppBottomNavItem> = listOf(
     AppBottomNavItem("swiggy", "Swiggy", AppIcons.Home),
     AppBottomNavItem("food", "Food", AppIcons.Food),
@@ -40,10 +38,6 @@ val DefaultBottomNavItems: List<AppBottomNavItem> = listOf(
     AppBottomNavItem("scenes", "Scenes", AppIcons.Ticket),
 )
 
-/**
- * Figma `Bottom navigation` (5:310): 64 dp bar with a top `border/default` hairline. The active tab has a
- * 28 × 3 `brand/primary` indicator above its icon and `text/brand` label; others `text/secondary`.
- */
 @Composable
 fun AppBottomNav(
     selectedKey: String,
@@ -76,10 +70,6 @@ fun AppBottomNav(
     }
 }
 
-/**
- * Figma `Cart bar` (5:190): 52 dp green (`status/success`) floating bar, radius 12, Elevation/Floating.
- * "N items added" on the left, "View Cart" + bag icon on the right (Label/Large, on-dark).
- */
 @Composable
 fun AppCartBar(itemCount: Int, onClick: () -> Unit, modifier: Modifier = Modifier, testTag: String = "cart_bar") {
     val c = AppTheme.colors

@@ -23,7 +23,6 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/** Figma `List row` (5:333): 22 dp icon, title (Title/Small) + subtitle (Caption), chevron. 14 dp vertical padding. */
 @Composable
 fun AppListRow(
     title: String,
@@ -49,13 +48,8 @@ fun AppListRow(
     }
 }
 
-/** Figma `Bill row` › Kind. */
 enum class AppBillRowKind { Default, Strike, Total }
 
-/**
- * Figma `Bill row` (5:352): label (Body/Medium, `text/secondary`) and value. Strike shows the old value
- * struck through plus a green "FREE"-style value; Total uses Title/Medium for both.
- */
 @Composable
 fun AppBillRow(
     label: String,
@@ -82,10 +76,6 @@ fun AppBillRow(
     }
 }
 
-/**
- * Figma `Option row` (6:224): veg mark, label (Body/Medium), price (`text/secondary`) and a radio or
- * checkbox [AppSelectionControl]. Used in customisation sheets.
- */
 @Composable
 fun AppOptionRow(
     label: String,
@@ -110,13 +100,8 @@ fun AppOptionRow(
     }
 }
 
-/** Figma `Payment method row` › State. */
 enum class AppPaymentState { Default, Selected, Unavailable }
 
-/**
- * Figma `Payment method row` (6:251): radius 12 card, 40 dp `bg/subtle` logo box with icon, title
- * (Title/Small) + subtitle (Caption), radio. Selected = 1.5 dp `brand/primary` border; Unavailable greys text.
- */
 @Composable
 fun AppPaymentMethodRow(
     title: String,

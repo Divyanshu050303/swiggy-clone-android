@@ -28,13 +28,8 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/** Figma `Add button` › State. */
 enum class AppAddButtonState { Add, Added, SoldOut }
 
-/**
- * Figma `Add button` (4:57): 116 × 40, radius 12, `border/default`. "ADD +" in `food/add` Label/Large;
- * Added shows a − qty + stepper; Sold out is `bg/subtle` with "SOLD OUT" in `text/disabled`.
- */
 @Composable
 fun AppAddButton(
     state: AppAddButtonState,
@@ -73,10 +68,8 @@ fun AppAddButton(
     }
 }
 
-/** Figma `Quantity stepper` › Size: Medium 96 × 36, Small 80 × 30. */
 enum class AppStepperSize(internal val width: Dp, internal val height: Dp) { Medium(96.dp, 36.dp), Small(80.dp, 30.dp) }
 
-/** Figma `Quantity stepper` (4:70): radius 8, `border/default`, − qty + in `food/add`. */
 @Composable
 fun AppQuantityStepper(
     quantity: Int,
@@ -99,7 +92,6 @@ fun AppQuantityStepper(
     }
 }
 
-/** Figma `Veg mark` (4:75): 16 dp square, radius 3, 1.5 dp border; dot (veg) or triangle (non-veg). */
 @Composable
 fun AppVegMark(veg: Boolean, modifier: Modifier = Modifier, size: Dp = 16.dp, testTag: String = "veg_mark") {
     val c = AppTheme.colors
@@ -120,10 +112,8 @@ fun AppVegMark(veg: Boolean, modifier: Modifier = Modifier, size: Dp = 16.dp, te
     }
 }
 
-/** Figma `Rating badge` › Style. */
 enum class AppRatingStyle { Circle, Pill }
 
-/** Figma `Rating badge` (4:83): `food/rating` circle with a star (18 dp) or pill with star + value. */
 @Composable
 fun AppRatingBadge(
     modifier: Modifier = Modifier,
@@ -148,7 +138,6 @@ fun AppRatingBadge(
     }
 }
 
-/** Figma `Veg toggle` (20:175): 44 × 42 card with "VEG" overline over a 28 × 14 switch track. */
 @Composable
 fun AppVegToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, testTag: String = "veg_toggle") {
     val c = AppTheme.colors
@@ -166,7 +155,6 @@ fun AppVegToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier:
     }
 }
 
-/** Figma `Selection control` (4:140): 20 dp radio (ring + 10 dp dot) or checkbox (radius 4, check). */
 @Composable
 fun AppSelectionControl(checked: Boolean, modifier: Modifier = Modifier, radio: Boolean = true, testTag: String = "selection") {
     val c = AppTheme.colors

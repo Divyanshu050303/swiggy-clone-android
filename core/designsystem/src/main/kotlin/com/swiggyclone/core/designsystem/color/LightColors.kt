@@ -3,7 +3,6 @@ package com.swiggyclone.core.designsystem.color
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.lightColorScheme
 
-/** Builds the Material 3 scheme from a semantic [AppColorScheme] so stock M3 widgets match the tokens. */
 internal fun AppColorScheme.toMaterial(base: ColorScheme): ColorScheme = base.copy(
     primary = brandPrimary,
     onPrimary = textOnDark,
@@ -30,5 +29,4 @@ internal fun AppColorScheme.toMaterial(base: ColorScheme): ColorScheme = base.co
     scrim = AppPalette.Black,
 )
 
-/** Material 3 light scheme (Figma Color · Light). */
 val LightColors: ColorScheme = LightAppColors.toMaterial(lightColorScheme())

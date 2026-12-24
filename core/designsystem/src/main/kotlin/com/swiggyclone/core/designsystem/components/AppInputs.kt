@@ -29,10 +29,6 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/**
- * Figma `Search bar` (5:28): 48 dp, radius 12, `border/default`, Elevation/Card. Placeholder in
- * Body/Medium `text/tertiary`, then search icon, a 1 × 24 divider and a mic icon. Tapping opens search.
- */
 @Composable
 fun AppSearchBar(
     placeholder: String,
@@ -56,11 +52,6 @@ fun AppSearchBar(
     }
 }
 
-/**
- * Figma `Text field` (5:54): floating label (Caption) over value (Body/Large) in a radius-12 box.
- * Default `border/strong` 1; Focused `border/brand` 1.5 + brand label; Error `status/error` 1.5 + helper;
- * Disabled `bg/subtle`.
- */
 @Composable
 fun AppTextField(
     label: String,

@@ -18,10 +18,6 @@ import com.swiggyclone.core.designsystem.typography.AppTextStyles
 import com.swiggyclone.core.designsystem.typography.AppTypography
 import com.swiggyclone.core.designsystem.typography.LocalAppTypography
 
-/**
- * Root theme. Provides [AppTheme.colors] (Figma Color collection, Light or Dark mode),
- * [AppTheme.typography] and [AppTheme.spacing], plus the matching Material 3 theme.
- */
 @Composable
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -41,7 +37,6 @@ fun AppTheme(
     }
 }
 
-/** Accessors for the current theme values. */
 object AppTheme {
     val colors: AppColorScheme
         @Composable @ReadOnlyComposable get() = LocalAppColors.current

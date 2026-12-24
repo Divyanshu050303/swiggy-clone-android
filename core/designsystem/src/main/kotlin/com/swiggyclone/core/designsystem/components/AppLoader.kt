@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.swiggyclone.core.designsystem.theme.AppTheme
 
-/** Indeterminate ring (the Button › Loading "Spinner", 16 dp, 2 dp stroke). */
 @Composable
 fun AppSpinner(
     modifier: Modifier = Modifier,
@@ -35,7 +34,6 @@ fun AppSpinner(
     )
 }
 
-/** Full-area loader: brand spinner centred on `bg/default`. */
 @Composable
 fun AppLoader(modifier: Modifier = Modifier, testTag: String = "loader") {
     Box(modifier.fillMaxSize().testTag(testTag), contentAlignment = Alignment.Center) {

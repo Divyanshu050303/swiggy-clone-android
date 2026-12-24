@@ -101,10 +101,6 @@ import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 import com.swiggyclone.core.designsystem.typography.casedFor
 
-/**
- * Every token group and component of the design system, each section tagged `catalog.<name>`.
- * The switch in the header flips Light / Dark (Figma Color modes) without changing the system setting.
- */
 @Composable
 fun DesignSystemCatalog(modifier: Modifier = Modifier) {
     val system = isSystemInDarkTheme()

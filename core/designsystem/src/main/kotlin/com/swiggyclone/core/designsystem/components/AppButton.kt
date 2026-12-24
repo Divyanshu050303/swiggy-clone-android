@@ -22,19 +22,18 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/** Figma `Button` › Type. */
 enum class AppButtonType { Primary, Secondary, Tertiary, Destructive }
 
-/** Figma `Button` › Size: Large 48 dp / Label/Large, Small 36 dp / Label/Medium. */
-enum class AppButtonSize(internal val height: Dp, internal val paddingH: Dp, internal val text: TextStyle, internal val icon: Dp) {
+enum class AppButtonSize(
+    internal val height: Dp,
+    internal val paddingH: Dp,
+    internal val text: TextStyle,
+    internal val icon: Dp
+) {
     Large(48.dp, 16.dp, AppTextStyles.labelLarge, 18.dp),
     Small(36.dp, 12.dp, AppTextStyles.labelMedium, 16.dp),
 }
 
-/**
- * Figma `Button` (page "20 · Components", 4:44): Type × Size × State (Default / Disabled / Loading).
- * Radius 12, gap 8. Disabled is `state/disabled-bg` + `text/disabled` for every type.
- */
 @Composable
 fun AppButton(
     text: String,
@@ -51,7 +50,12 @@ fun AppButton(
     val c = AppTheme.colors
     val disabled = !enabled
     val (fill: Color, fg: Color, stroke: Color?) = when {
-        disabled && type != AppButtonType.Tertiary -> Triple(c.stateDisabledBg, c.textDisabled, null)
+        disabled && type != AppButtonType.Tertiary -> Triple(
+            c.stateDisabledBg,
+            c.textDisabled,
+            null
+        )
+
         disabled -> Triple(Color.Transparent, c.textDisabled, null)
         type == AppButtonType.Primary -> Triple(c.brandPrimary, c.textOnDark, null)
         type == AppButtonType.Secondary -> Triple(c.bgDefault, c.textBrand, c.borderBrand)
@@ -60,11 +64,24 @@ fun AppButton(
     }
     var m = modifier.testTag(testTag)
     m = if (fullWidth) m.fillMaxWidth() else m
-    m = m.height(size.height).background(fill, AppShape.md)
+    m = m
+        .height(size.height)
+        .background(fill, AppShape.md)
     if (stroke != null) m = m.border(1.5.dp, stroke, AppShape.md)
-    m = m.fadeClickable(enabled = enabled && !loading, onClick = onClick).padding(horizontal = size.paddingH)
-    Row(m, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-        if (loading) AppSpinner(size = 16.dp, color = fg, strokeWidth = 2.dp, modifier = Modifier.testTag("$testTag.loading"))
+    m = m
+        .fadeClickable(enabled = enabled && !loading, onClick = onClick)
+        .padding(horizontal = size.paddingH)
+    Row(
+        m,
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (loading) AppSpinner(
+            size = 16.dp,
+            color = fg,
+            strokeWidth = 2.dp,
+            modifier = Modifier.testTag("$testTag.loading")
+        )
         else leadingIcon?.let { DsIcon(it, size.icon, fg) }
         DsText(text, size.text, fg, maxLines = 1)
     }

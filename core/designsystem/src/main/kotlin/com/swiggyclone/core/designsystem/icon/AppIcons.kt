@@ -3,10 +3,6 @@ package com.swiggyclone.core.designsystem.icon
 import androidx.annotation.DrawableRes
 import com.swiggyclone.core.designsystem.R
 
-/**
- * The 50 outline icons from Figma page "13 · Icons & imagery" (`Icon/…`), as 24 dp vector drawables
- * `res/drawable/core_designsystem_ic_*`. Drawn in neutral/950; tint at use.
- */
 object AppIcons {
     @DrawableRes val ArrowLeft = R.drawable.core_designsystem_ic_arrow_left
     @DrawableRes val Bag = R.drawable.core_designsystem_ic_bag
@@ -59,6 +55,5 @@ object AppIcons {
     @DrawableRes val Wallet = R.drawable.core_designsystem_ic_wallet
     @DrawableRes val WifiOff = R.drawable.core_designsystem_ic_wifi_off
 
-    /** Every icon with its Figma name, for the catalog. */
     val all: List<Pair<String, Int>> = listOf("arrow-left" to ArrowLeft, "bag" to Bag, "bank" to Bank, "bell" to Bell, "bolt" to Bolt, "camera" to Camera, "card" to Card, "cart" to Cart, "cash" to Cash, "chat" to Chat, "check" to Check, "chevron-down" to ChevronDown, "chevron-right" to ChevronRight, "chevron-up" to ChevronUp, "clock" to Clock, "close" to Close, "dineout" to Dineout, "edit" to Edit, "food" to Food, "gift" to Gift, "gps" to Gps, "heart" to Heart, "help" to Help, "home" to Home, "info" to Info, "leaf" to Leaf, "location" to Location, "location-filled" to LocationFilled, "menu-book" to MenuBook, "mic" to Mic, "minus" to Minus, "more-vertical" to MoreVertical, "offer" to Offer, "one" to One, "percent" to Percent, "phone" to Phone, "plus" to Plus, "refresh" to Refresh, "scooter" to Scooter, "search" to Search, "share" to Share, "sliders" to Sliders, "sort" to Sort, "star" to Star, "store" to Store, "ticket" to Ticket, "train" to Train, "user" to User, "wallet" to Wallet, "wifi-off" to WifiOff)
 }

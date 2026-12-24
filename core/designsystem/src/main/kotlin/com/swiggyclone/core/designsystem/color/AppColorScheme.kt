@@ -4,136 +4,130 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-/**
- * Semantic colours from the Figma "Color" variable collection (modes Light / Dark).
- * Names are the Figma token paths in camelCase: `bg/default` → [bgDefault], `food/add-strong` → [foodAddStrong].
- * Read them through `AppTheme.colors`; [LightAppColors] and [DarkAppColors] are the two modes.
- */
 @Immutable
 data class AppColorScheme(
-    /** Figma `bg/default`. */
+
     val bgDefault: Color,
-    /** Figma `bg/subtle`. */
+
     val bgSubtle: Color,
-    /** Figma `bg/surface`. */
+
     val bgSurface: Color,
-    /** Figma `bg/raised`. */
+
     val bgRaised: Color,
-    /** Figma `bg/inverse`. */
+
     val bgInverse: Color,
-    /** Figma `brand/primary`. */
+
     val brandPrimary: Color,
-    /** Figma `brand/pressed`. */
+
     val brandPressed: Color,
-    /** Figma `brand/subtle`. */
+
     val brandSubtle: Color,
-    /** Figma `brand/tint`. */
+
     val brandTint: Color,
-    /** Figma `text/primary`. */
+
     val textPrimary: Color,
-    /** Figma `text/secondary`. */
+
     val textSecondary: Color,
-    /** Figma `text/tertiary`. */
+
     val textTertiary: Color,
-    /** Figma `text/disabled`. */
+
     val textDisabled: Color,
-    /** Figma `text/inverse`. */
+
     val textInverse: Color,
-    /** Figma `text/brand`. */
+
     val textBrand: Color,
-    /** Figma `text/on-dark`. */
+
     val textOnDark: Color,
-    /** Figma `text/on-light`. */
+
     val textOnLight: Color,
-    /** Figma `border/default`. */
+
     val borderDefault: Color,
-    /** Figma `border/strong`. */
+
     val borderStrong: Color,
-    /** Figma `border/brand`. */
+
     val borderBrand: Color,
-    /** Figma `status/success`. */
+
     val statusSuccess: Color,
-    /** Figma `status/success-subtle`. */
+
     val statusSuccessSubtle: Color,
-    /** Figma `status/error`. */
+
     val statusError: Color,
-    /** Figma `status/error-subtle`. */
+
     val statusErrorSubtle: Color,
-    /** Figma `status/warning`. */
+
     val statusWarning: Color,
-    /** Figma `status/warning-subtle`. */
+
     val statusWarningSubtle: Color,
-    /** Figma `food/veg`. */
+
     val foodVeg: Color,
-    /** Figma `food/nonveg`. */
+
     val foodNonveg: Color,
-    /** Figma `food/rating`. */
+
     val foodRating: Color,
-    /** Figma `food/add`. */
+
     val foodAdd: Color,
-    /** Figma `food/add-strong`. */
+
     val foodAddStrong: Color,
-    /** Figma `service/instamart`. */
+
     val serviceInstamart: Color,
-    /** Figma `service/dineout`. */
+
     val serviceDineout: Color,
-    /** Figma `service/scenes`. */
+
     val serviceScenes: Color,
-    /** Figma `service/one`. */
+
     val serviceOne: Color,
-    /** Figma `state/disabled-bg`. */
+
     val stateDisabledBg: Color,
-    /** Figma `overlay/scrim`. */
+
     val overlayScrim: Color,
-    /** Figma `header/bg`. */
+
     val headerBg: Color,
-    /** Figma `header/deep`. */
+
     val headerDeep: Color,
-    /** Figma `header/tab-selected`. */
+
     val headerTabSelected: Color,
-    /** Figma `header/text-muted`. */
+
     val headerTextMuted: Color,
-    /** Figma `instamart/bg`. */
+
     val instamartBg: Color,
-    /** Figma `instamart/tint`. */
+
     val instamartTint: Color,
-    /** Figma `instamart/header`. */
+
     val instamartHeader: Color,
-    /** Figma `instamart/ink`. */
+
     val instamartInk: Color,
-    /** Figma `dineout/bg`. */
+
     val dineoutBg: Color,
-    /** Figma `dineout/tint`. */
+
     val dineoutTint: Color,
-    /** Figma `dineout/accent`. */
+
     val dineoutAccent: Color,
-    /** Figma `dineout/ink`. */
+
     val dineoutInk: Color,
-    /** Figma `dineout/hero`. */
+
     val dineoutHero: Color,
-    /** Figma `scenes/bg`. */
+
     val scenesBg: Color,
-    /** Figma `scenes/surface`. */
+
     val scenesSurface: Color,
-    /** Figma `scenes/border`. */
+
     val scenesBorder: Color,
-    /** Figma `one/bg`. */
+
     val oneBg: Color,
-    /** Figma `one/surface`. */
+
     val oneSurface: Color,
-    /** Figma `one/raised`. */
+
     val oneRaised: Color,
-    /** Figma `one/border`. */
+
     val oneBorder: Color,
-    /** Figma `one/text`. */
+
     val oneText: Color,
-    /** Figma `one/text-muted`. */
+
     val oneTextMuted: Color,
-    /** Figma `one/accent`. */
+
     val oneAccent: Color,
 )
 
-/** Figma Color collection, Light mode. */
 val LightAppColors = AppColorScheme(
     bgDefault = AppPalette.Neutral.c0,
     bgSubtle = AppPalette.Neutral.c100,
@@ -197,7 +191,6 @@ val LightAppColors = AppColorScheme(
     oneAccent = AppPalette.Orange.c500,
 )
 
-/** Figma Color collection, Dark mode. */
 val DarkAppColors = AppColorScheme(
     bgDefault = AppPalette.Dark.bg,
     bgSubtle = AppPalette.Dark.bg,
@@ -261,7 +254,6 @@ val DarkAppColors = AppColorScheme(
     oneAccent = AppPalette.Orange.c500,
 )
 
-/** Every semantic token with its Figma name, for the catalog. */
 fun AppColorScheme.tokens(): List<Pair<String, Color>> = listOf(
     "bg/default" to bgDefault,
     "bg/subtle" to bgSubtle,
@@ -325,5 +317,4 @@ fun AppColorScheme.tokens(): List<Pair<String, Color>> = listOf(
     "one/accent" to oneAccent,
 )
 
-/** Provided by `AppTheme`; defaults to light so previews without a theme still render. */
 val LocalAppColors = staticCompositionLocalOf { LightAppColors }

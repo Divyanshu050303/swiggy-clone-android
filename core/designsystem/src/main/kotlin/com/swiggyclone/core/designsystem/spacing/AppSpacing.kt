@@ -5,7 +5,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Figma "Spacing" collection (`space/0` … `space/48`) plus the 16 dp screen gutter. */
 @Immutable
 data class AppSpacing(
     val space0: Dp = 0.dp,
@@ -16,10 +15,10 @@ data class AppSpacing(
     val space24: Dp = 24.dp,
     val space32: Dp = 32.dp,
     val space48: Dp = 48.dp,
-    /** Horizontal screen padding (Figma screens are 360 wide with 328 content). */
+
     val gutter: Dp = 16.dp,
 ) {
-    /** Every step with its Figma name, for the catalog. */
+
     val all: List<Pair<String, Dp>>
         get() = listOf(
             "space/0" to space0, "space/4" to space4, "space/8" to space8, "space/12" to space12,
@@ -27,5 +26,4 @@ data class AppSpacing(
         )
 }
 
-/** Provided by `AppTheme`. */
 val LocalAppSpacing = staticCompositionLocalOf { AppSpacing() }

@@ -37,15 +37,10 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/** Figma `Snackbar` › Tone. */
 enum class AppSnackbarTone(@DrawableRes internal val icon: Int) {
     Neutral(AppIcons.Info), Success(AppIcons.Check), Error(AppIcons.Close), Offline(AppIcons.WifiOff),
 }
 
-/**
- * Figma `Snackbar` (6:137): `bg/inverse` bar, radius 12, Elevation/Floating; tone icon, message
- * (Body/Small, `text/inverse`) and an optional action (Label/Medium, `brand/primary`).
- */
 @Composable
 fun AppSnackbar(
     message: String,
@@ -73,11 +68,6 @@ fun AppSnackbar(
     }
 }
 
-/**
- * Figma `Dialog` (6:138): 312 dp card, radius 16, Elevation/Floating, padding 24/24/20; title
- * (Title/Large), body (Body/Medium, `text/secondary`) and stacked Primary + Secondary buttons.
- * Render it inside a `androidx.compose.ui.window.Dialog` or over a scrim.
- */
 @Composable
 fun AppDialog(
     title: String,
@@ -104,11 +94,6 @@ fun AppDialog(
     }
 }
 
-/**
- * Figma `Bottom sheet` (6:146) surface: 24 dp top corners, Elevation/Sheet, 36 × 4 handle, header with
- * title (Title/Large) + subtitle (Body/Small) and a 32 dp close button, divider, then [content].
- * Host it in M3 `ModalBottomSheet` (with `dragHandle = null`) or at the bottom of a screen.
- */
 @Composable
 fun AppBottomSheet(
     title: String,
@@ -137,7 +122,6 @@ fun AppBottomSheet(
     }
 }
 
-/** A pulsing `bg/subtle` placeholder block ("Bone" in Figma `Skeleton`). */
 @Composable
 fun AppSkeleton(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape(6.dp)) {
     val alpha by rememberInfiniteTransition(label = "skeleton").animateFloat(
@@ -146,7 +130,6 @@ fun AppSkeleton(modifier: Modifier = Modifier, shape: Shape = RoundedCornerShape
     Box(modifier.alpha(alpha).background(AppTheme.colors.bgSubtle, shape))
 }
 
-/** Figma `Skeleton / Restaurant card` (6:159): 200 dp media bone + three text bones (180 / 140 / 240). */
 @Composable
 fun AppRestaurantCardSkeleton(modifier: Modifier = Modifier, testTag: String = "skeleton") {
     Column(modifier.testTag(testTag).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -157,13 +140,8 @@ fun AppRestaurantCardSkeleton(modifier: Modifier = Modifier, testTag: String = "
     }
 }
 
-/** Figma `Empty state` › Kind. */
 enum class AppEmptyKind(@DrawableRes internal val icon: Int) { EmptyCart(AppIcons.Bag), Offline(AppIcons.WifiOff), Unserviceable(AppIcons.Location), NoResults(AppIcons.Search) }
 
-/**
- * Figma `Empty state` (6:196): 120 dp `brand/subtle` circle with a 56 dp icon, title (Title/Large),
- * body (Body/Medium) and an optional Secondary button (260 dp).
- */
 @Composable
 fun AppEmptyState(
     title: String,

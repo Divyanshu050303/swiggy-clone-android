@@ -28,7 +28,6 @@ import coil3.compose.AsyncImage
 import com.swiggyclone.core.designsystem.gradient.AppGradients
 import com.swiggyclone.core.designsystem.typography.casedFor
 
-/** Click with a press fade instead of a ripple (matches the prototype's touch feedback). */
 @Composable
 internal fun Modifier.fadeClickable(
     enabled: Boolean = true,
@@ -43,7 +42,6 @@ internal fun Modifier.fadeClickable(
         .clickable(interactionSource = source, indication = null, enabled = enabled, role = role, onClick = onClick)
 }
 
-/** A tinted design-system icon. */
 @Composable
 internal fun DsIcon(
     @DrawableRes id: Int,
@@ -55,7 +53,6 @@ internal fun DsIcon(
     Icon(painterResource(id), contentDescription, modifier.size(size), tint = tint)
 }
 
-/** Text that applies the Figma text case of [style] (upper-case for Overline / Offer). */
 @Composable
 internal fun DsText(
     text: String,
@@ -74,7 +71,6 @@ internal fun DsText(
     )
 }
 
-/** Image slot: the Figma peach placeholder gradient, with [url] loaded on top by Coil when given. */
 @Composable
 internal fun DsImage(url: String?, modifier: Modifier = Modifier, shape: Shape = RectangleShape) {
     Box(modifier.clip(shape).background(AppGradients.imagePlaceholder)) {

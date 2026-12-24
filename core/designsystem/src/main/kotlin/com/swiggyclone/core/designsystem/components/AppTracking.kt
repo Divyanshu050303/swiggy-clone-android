@@ -24,13 +24,8 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/** Figma `Tracking step` › State. */
 enum class AppTrackingStepState { Done, Current, Upcoming }
 
-/**
- * Figma `Tracking step` (6:276): 22 dp dot on a rail with a 2 × 30 connector, title (Title/Small) +
- * subtitle (Caption). Done = green check dot; Current = `brand/subtle` ring with a brand dot; Upcoming = grey ring.
- */
 @Composable
 fun AppTrackingStep(
     title: String,
@@ -62,11 +57,6 @@ fun AppTrackingStep(
     }
 }
 
-/**
- * Figma `Tracking status card` (20:218): radius 20 card. Status tag (Overline, green) + title
- * (Headline/Medium) + subtitle (Body/Small), a 60 dp `food/add-strong` ETA box, a divider, then an
- * "Add delivery instructions" row with partner avatar and call button.
- */
 @Composable
 fun AppTrackingStatusCard(
     status: String,

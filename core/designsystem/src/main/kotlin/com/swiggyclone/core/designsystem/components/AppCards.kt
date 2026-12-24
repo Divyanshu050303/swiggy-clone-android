@@ -32,11 +32,6 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-/**
- * Figma `Restaurant card / Large` (5:86): 200 dp media (radius 16) with a bottom scrim, offer text
- * (Offer/Large) and a heart; then name (Title/Large), rating badge + "4.4 (10K+) • 30-35 mins"
- * (Title/Small), cuisines and area (Body/Medium, `text/secondary`), and an optional tag.
- */
 @Composable
 fun AppRestaurantCard(
     name: String,
@@ -77,10 +72,6 @@ fun AppRestaurantCard(
     }
 }
 
-/**
- * Figma `Restaurant tile` (20:181): 104 dp square media (radius 16) with scrim, One badge, heart,
- * two-line offer (Overline + Offer/Small); name (Label/Medium) and "★ 4.3 • 25 mins" (Caption).
- */
 @Composable
 fun AppRestaurantTile(
     name: String,
@@ -113,10 +104,6 @@ fun AppRestaurantTile(
     }
 }
 
-/**
- * Figma `Dish card` (20:197): 112 dp image (radius 14) with a 28 dp add button, veg mark + 2-line name,
- * price (Title/Small) + struck-through old price (Caption), green rating chip, restaurant (Caption).
- */
 @Composable
 fun AppDishCard(
     name: String,
@@ -161,11 +148,6 @@ fun AppDishCard(
     }
 }
 
-/**
- * Figma `Food item card` (5:189), State Default / Added / Out of stock: menu row with veg mark +
- * optional Bestseller tag, name (Title/Medium), price, rating, description (Body/Small) on the left and a
- * 140 dp image with an overlapping [AppAddButton] and "Customisable" caption on the right.
- */
 @Composable
 fun AppFoodItemCard(
     name: String,
@@ -210,10 +192,6 @@ fun AppFoodItemCard(
     }
 }
 
-/**
- * Figma `Offer card` (5:77): 58 dp, radius 16, `border/default`; 36 dp `brand/subtle` badge with a percent
- * icon, title (Title/Small) and code line (Overline, `text/tertiary`).
- */
 @Composable
 fun AppOfferCard(title: String, code: String, modifier: Modifier = Modifier, onClick: () -> Unit = {}, testTag: String = "offer_card") {
     val c = AppTheme.colors
@@ -231,10 +209,6 @@ fun AppOfferCard(title: String, code: String, modifier: Modifier = Modifier, onC
     }
 }
 
-/**
- * Figma `Service tile` (5:72): 160 × 168, radius 20, Elevation/Card; title (Title/Small), subtitle
- * (Overline), offer (Offer/Small, `text/brand`) and a 96 dp round artwork bottom-right.
- */
 @Composable
 fun AppServiceTile(title: String, subtitle: String, offer: String, onClick: () -> Unit, modifier: Modifier = Modifier, imageUrl: String? = null, testTag: String = "service_tile") {
     val c = AppTheme.colors
