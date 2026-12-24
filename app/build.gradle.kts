@@ -74,6 +74,7 @@ dependencies {
     implementation(projects.core.config)
     implementation(projects.core.navigation)
     implementation(projects.feature.home.api)
+    implementation(projects.feature.auth.api)
     implementation(projects.feature.auth.ui)
     implementation(projects.feature.auth.data)
     implementation(projects.feature.home.ui)

@@ -5,3 +5,7 @@ plugins {
 android {
     namespace = "com.swiggyclone.feature.auth.api"
 }
+
+dependencies {
+    implementation(projects.core.security)
+}

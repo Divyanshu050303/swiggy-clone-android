@@ -8,4 +8,6 @@ android {
 
 dependencies {
     implementation(projects.feature.auth.api)
+    implementation(projects.core.security)
+    implementation(libs.androidx.activity.compose)
 }

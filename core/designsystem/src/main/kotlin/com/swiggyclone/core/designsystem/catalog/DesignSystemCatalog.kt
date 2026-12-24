@@ -71,6 +71,7 @@ import com.swiggyclone.core.designsystem.components.AppRatingBadge
 import com.swiggyclone.core.designsystem.components.AppRestaurantCard
 import com.swiggyclone.core.designsystem.components.AppRestaurantCardSkeleton
 import com.swiggyclone.core.designsystem.components.AppRestaurantTile
+import com.swiggyclone.core.designsystem.components.AppOtpInput
 import com.swiggyclone.core.designsystem.components.AppSearchBar
 import com.swiggyclone.core.designsystem.components.AppSectionHeader
 import com.swiggyclone.core.designsystem.components.AppSegmentedToggle
@@ -298,6 +299,9 @@ private fun InputsHeaders() {
     AppTextField("House / Flat / Floor No.", text, { text = it }, placeholder = "Enter details")
     AppTextField("House / Flat / Floor No.", "Flat 402", {}, error = "Please enter your flat / house number")
     AppTextField("House / Flat / Floor No.", "Not editable", {}, enabled = false)
+    var otp by remember { mutableStateOf("") }
+    AppOtpInput(otp, { otp = it }, autoFocus = false, testTag = "catalog_otp")
+    AppOtpInput("482019", {}, isError = true, autoFocus = false, testTag = "catalog_otp_error")
     AppLocationHeader("Home", "HSR Layout, Sector 2, Bengaluru, Karnataka", {}, {})
     Column(Modifier.fillMaxWidth().headerBackground(AppShape.lg)) {
         AppLocationHeader("Home", "HSR Layout, Sector 2, Bengaluru", {}, {}, onDark = true)
