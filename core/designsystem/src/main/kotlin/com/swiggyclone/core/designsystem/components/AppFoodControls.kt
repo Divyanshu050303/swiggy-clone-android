@@ -8,10 +8,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -43,7 +44,7 @@ fun AppAddButton(
     val c = AppTheme.colors
     val bg = if (state == AppAddButtonState.SoldOut) c.bgSubtle else c.bgDefault
     Row(
-        modifier.testTag(testTag).size(116.dp, 40.dp).background(bg, AppShape.md).border(1.dp, c.borderDefault, AppShape.md)
+        modifier.testTag(testTag).widthIn(min = 116.dp).heightIn(min = 40.dp).background(bg, AppShape.md).border(1.dp, c.borderDefault, AppShape.md)
             .padding(horizontal = 12.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
@@ -81,7 +82,7 @@ fun AppQuantityStepper(
 ) {
     val c = AppTheme.colors
     Row(
-        modifier.testTag(testTag).size(size.width, size.height).background(c.bgDefault, AppShape.sm)
+        modifier.testTag(testTag).widthIn(min = size.width).heightIn(min = size.height).background(c.bgDefault, AppShape.sm)
             .border(1.dp, c.borderDefault, AppShape.sm).padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -128,7 +129,7 @@ fun AppRatingBadge(
         }
     } else {
         Row(
-            modifier.testTag(testTag).height(22.dp).background(c.foodRating, AppShape.full).padding(horizontal = 6.dp),
+            modifier.testTag(testTag).heightIn(min = 22.dp).background(c.foodRating, AppShape.full).padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {

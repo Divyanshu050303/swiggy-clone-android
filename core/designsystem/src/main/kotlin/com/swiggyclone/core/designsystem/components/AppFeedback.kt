@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -81,7 +81,7 @@ fun AppDialog(
 ) {
     val c = AppTheme.colors
     Column(
-        modifier.testTag(testTag).width(312.dp).appShadow(AppShadows.floating, AppShape.lg).background(c.bgDefault, AppShape.lg)
+        modifier.testTag(testTag).widthIn(max = 312.dp).fillMaxWidth().appShadow(AppShadows.floating, AppShape.lg).background(c.bgDefault, AppShape.lg)
             .padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 20.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -162,9 +162,9 @@ fun AppEmptyState(
         Box(Modifier.size(illustrationSize).background(c.brandSubtle, CircleShape), contentAlignment = Alignment.Center) {
             DsIcon(kind.icon, illustrationSize * 0.47f, c.brandPrimary)
         }
-        Text(title, style = AppTextStyles.titleLarge, color = c.textPrimary, textAlign = TextAlign.Center, modifier = Modifier.width(280.dp))
-        Text(body, style = AppTextStyles.bodyMedium, color = c.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.width(280.dp))
-        if (action != null) AppButton(action, onAction, Modifier.padding(top = 8.dp).width(260.dp), type = AppButtonType.Secondary, fullWidth = false, testTag = "$testTag.action")
+        Text(title, style = AppTextStyles.titleLarge, color = c.textPrimary, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 280.dp))
+        Text(body, style = AppTextStyles.bodyMedium, color = c.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 280.dp))
+        if (action != null) AppButton(action, onAction, Modifier.padding(top = 8.dp).widthIn(max = 260.dp).fillMaxWidth(), type = AppButtonType.Secondary, fullWidth = false, testTag = "$testTag.action")
     }
 }
 

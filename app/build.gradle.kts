@@ -60,6 +60,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":feature:auth:api"))
     implementation(projects.core.common)
     implementation(projects.core.model)
     implementation(projects.core.designsystem)

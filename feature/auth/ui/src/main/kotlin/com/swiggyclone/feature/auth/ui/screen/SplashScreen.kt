@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,10 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.swiggyclone.core.designsystem.color.AppColors
+import com.swiggyclone.core.designsystem.preview.AppScreenPreviews
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.feature.auth.api.domain.model.LaunchDestination
 import com.swiggyclone.feature.auth.ui.R
@@ -50,7 +51,7 @@ internal fun SplashContent(modifier: Modifier = Modifier) {
     val c = AppTheme.colors
     StatusBarIcons(dark = false)
     Column(
-        modifier.fillMaxSize().background(c.brandPrimary).testTag("auth_splash"),
+        modifier.fillMaxSize().background(c.brandPrimary).systemBarsPadding().testTag("auth_splash"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(300f))
@@ -71,7 +72,7 @@ internal fun SplashContent(modifier: Modifier = Modifier) {
     }
 }
 
-@Preview(widthDp = 360, heightDp = 800)
+@AppScreenPreviews
 @Composable
 private fun SplashPreview() {
     AppTheme(darkTheme = false) { SplashContent() }

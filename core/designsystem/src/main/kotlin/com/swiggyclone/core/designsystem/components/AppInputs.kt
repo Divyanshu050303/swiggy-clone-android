@@ -10,9 +10,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -51,7 +52,7 @@ fun AppSearchBar(
 ) {
     val c = AppTheme.colors
     Row(
-        modifier.testTag(testTag).fillMaxWidth().height(48.dp).appShadow(AppShadows.card, AppShape.md)
+        modifier.testTag(testTag).fillMaxWidth().heightIn(min = 48.dp).appShadow(AppShadows.card, AppShape.md)
             .background(c.bgDefault, AppShape.md).border(1.dp, c.borderDefault, AppShape.md)
             .fadeClickable(pressedAlpha = 0.9f, onClick = onClick).padding(start = 16.dp, end = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -146,7 +147,7 @@ fun AppOtpInput(
         modifier = modifier.testTag(testTag).focusRequester(focusRequester),
         decorationBox = { inner ->
             Box {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     repeat(length) { index ->
                         val (stroke, width) = when {
                             isError -> c.statusError to 1.5.dp
@@ -154,7 +155,7 @@ fun AppOtpInput(
                             else -> c.borderStrong to 1.dp
                         }
                         Box(
-                            Modifier.testTag("$testTag.box$index").size(width = 48.dp, height = 56.dp)
+                            Modifier.testTag("$testTag.box$index").weight(1f).widthIn(max = 48.dp).heightIn(min = 56.dp)
                                 .background(c.bgDefault, AppShape.md).border(width, stroke, AppShape.md),
                             contentAlignment = Alignment.Center,
                         ) {

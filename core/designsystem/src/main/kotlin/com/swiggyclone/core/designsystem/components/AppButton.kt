@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -65,7 +65,7 @@ fun AppButton(
     var m = modifier.testTag(testTag)
     m = if (fullWidth) m.fillMaxWidth() else m
     m = m
-        .height(size.height)
+        .heightIn(min = size.height)
         .background(fill, AppShape.md)
     if (stroke != null) m = m.border(1.5.dp, stroke, AppShape.md)
     m = m

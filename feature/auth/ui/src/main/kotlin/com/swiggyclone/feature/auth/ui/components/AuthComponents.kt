@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
+import com.swiggyclone.core.designsystem.layout.screenHeightFraction
 import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.feature.auth.ui.R
@@ -30,9 +31,13 @@ internal fun LoginHero(modifier: Modifier = Modifier) {
         painter = painterResource(R.drawable.feature_auth_ui_login_hero),
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        modifier = modifier.fillMaxWidth().height(300.dp).testTag("auth_login_hero"),
+        modifier = modifier.fillMaxWidth().height(screenHeightFraction(HeroFraction, HeroMin, HeroMax)).testTag("auth_login_hero"),
     )
 }
+
+private const val HeroFraction = 0.375f
+private val HeroMin = 160.dp
+private val HeroMax = 300.dp
 
 @Composable
 internal fun AuthHeading(text: String, modifier: Modifier = Modifier) {

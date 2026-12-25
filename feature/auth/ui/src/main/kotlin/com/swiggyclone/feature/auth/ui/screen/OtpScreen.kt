@@ -28,13 +28,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.swiggyclone.core.designsystem.components.AppButton
 import com.swiggyclone.core.designsystem.components.AppOtpInput
 import com.swiggyclone.core.designsystem.icon.AppIcons
+import com.swiggyclone.core.designsystem.layout.contentWidth
+import com.swiggyclone.core.designsystem.preview.AppScreenPreviews
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.security.validation.InputValidator
 import com.swiggyclone.feature.auth.ui.components.StatusBarIcons
@@ -82,14 +83,15 @@ internal fun OtpContent(
     Column(
         Modifier.fillMaxSize().background(c.bgDefault).statusBarsPadding().navigationBarsPadding().imePadding()
             .testTag("auth_otp"),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
-            Modifier.size(48.dp).clickable(role = Role.Button, onClick = onBack).testTag("auth_otp_back"),
+            Modifier.align(Alignment.Start).size(48.dp).clickable(role = Role.Button, onClick = onBack).testTag("auth_otp_back"),
             contentAlignment = Alignment.Center,
         ) {
             Icon(painterResource(AppIcons.ArrowLeft), contentDescription = "Back", tint = c.textPrimary, modifier = Modifier.size(24.dp))
         }
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+        Column(Modifier.weight(1f).contentWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
             Spacer(Modifier.height(24.dp))
             Text(AuthCopy.Otp.HEADING, style = type.headlineLarge, color = c.textPrimary)
             Spacer(Modifier.height(12.dp))
@@ -145,7 +147,7 @@ internal fun OtpContent(
             onClick = onVerify,
             enabled = state.canVerify || state.verifying,
             loading = state.verifying,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = BottomGap),
+            modifier = Modifier.contentWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = BottomGap),
             testTag = "auth_otp_verify",
         )
     }
@@ -153,7 +155,7 @@ internal fun OtpContent(
 
 private val BottomGap = 8.dp
 
-@Preview(widthDp = 360, heightDp = 800)
+@AppScreenPreviews
 @Composable
 private fun OtpPreview() {
     AppTheme(darkTheme = false) {
@@ -161,7 +163,7 @@ private fun OtpPreview() {
     }
 }
 
-@Preview(widthDp = 360, heightDp = 800)
+@AppScreenPreviews
 @Composable
 private fun OtpErrorPreview() {
     AppTheme(darkTheme = false) {

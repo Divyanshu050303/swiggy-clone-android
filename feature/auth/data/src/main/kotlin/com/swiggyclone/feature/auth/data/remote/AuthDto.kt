@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.serialization.InternalSerializationApi::class)
+
 package com.swiggyclone.feature.auth.data.remote
 
 import kotlinx.serialization.SerialName

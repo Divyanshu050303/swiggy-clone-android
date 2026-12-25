@@ -23,7 +23,11 @@ internal fun Project.configureKotlinAndroid(commonExtension: CommonExtension) {
     extensions.configure<KotlinAndroidProjectExtension> {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
-            freeCompilerArgs.add("-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi")
+            freeCompilerArgs.addAll(
+                "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi",
+                "-opt-in=kotlinx.serialization.InternalSerializationApi",
+                "-opt-in=kotlinx.serialization.ExperimentalSerializationApi",
+            )
         }
     }
     dependencies {

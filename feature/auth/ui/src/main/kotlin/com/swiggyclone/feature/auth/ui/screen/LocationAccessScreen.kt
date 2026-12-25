@@ -29,12 +29,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.swiggyclone.core.designsystem.components.AppButton
 import com.swiggyclone.core.designsystem.components.AppButtonType
+import com.swiggyclone.core.designsystem.layout.contentWidth
+import com.swiggyclone.core.designsystem.layout.screenHeightFraction
+import com.swiggyclone.core.designsystem.preview.AppScreenPreviews
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.feature.auth.ui.R
 import com.swiggyclone.feature.auth.ui.components.StatusBarIcons
@@ -81,17 +83,19 @@ internal fun LocationAccessContent(
     StatusBarIcons(dark = true)
     Column(
         Modifier.fillMaxSize().background(c.bgDefault).statusBarsPadding().navigationBarsPadding().testTag("auth_location"),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
+            Modifier.weight(1f).contentWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Spacer(Modifier.height(136.dp))
-            Box(Modifier.size(180.dp).background(c.brandSubtle, CircleShape)) {
+            Spacer(Modifier.height(screenHeightFraction(TopGapFraction, TopGapMin, TopGapMax)))
+            val art = screenHeightFraction(ArtFraction, ArtMin, ArtMax)
+            Box(Modifier.size(art).background(c.brandSubtle, CircleShape), contentAlignment = Alignment.Center) {
                 Image(
                     painter = painterResource(R.drawable.feature_auth_ui_location_pin),
                     contentDescription = null,
-                    modifier = Modifier.offset(x = 46.dp, y = 40.dp).size(88.dp),
+                    modifier = Modifier.offset(y = -art * PinLift).size(art * PinScale),
                 )
             }
             Spacer(Modifier.height(16.dp))
@@ -112,7 +116,7 @@ internal fun LocationAccessContent(
             )
         }
         Column(
-            Modifier.padding(start = 16.dp, end = 16.dp, bottom = BottomGap),
+            Modifier.contentWidth().padding(start = 16.dp, end = 16.dp, bottom = BottomGap),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             AppButton(
@@ -133,8 +137,16 @@ internal fun LocationAccessContent(
 }
 
 private val BottomGap = 12.dp
+private const val TopGapFraction = 0.17f
+private val TopGapMin = 24.dp
+private val TopGapMax = 136.dp
+private const val ArtFraction = 0.225f
+private val ArtMin = 112.dp
+private val ArtMax = 180.dp
+private const val PinScale = 88f / 180f
+private const val PinLift = 6f / 180f
 
-@Preview(widthDp = 360, heightDp = 800)
+@AppScreenPreviews
 @Composable
 private fun LocationAccessPreview() {
     AppTheme(darkTheme = false) { LocationAccessContent(LocationAccessUiState(), {}, {}) }

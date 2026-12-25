@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -38,7 +38,7 @@ fun AppChip(
     val bg = if (selected) c.brandTint else c.bgDefault
     val stroke = if (selected) c.borderBrand else c.borderDefault
     Row(
-        modifier.testTag(testTag).height(34.dp).background(bg, AppShape.full).border(if (selected) 1.5.dp else 1.dp, stroke, AppShape.full)
+        modifier.testTag(testTag).heightIn(min = 34.dp).background(bg, AppShape.full).border(if (selected) 1.5.dp else 1.dp, stroke, AppShape.full)
             .fadeClickable(onClick = onClick).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -66,7 +66,7 @@ fun AppTag(type: AppTagType, modifier: Modifier = Modifier, label: String? = nul
         AppTagType.Promoted -> Spec(c.bgSubtle, c.textTertiary, null, "Promoted")
     }
     Row(
-        modifier.testTag(testTag).height(18.dp).background(s.bg, AppShape.sm).padding(start = 6.dp, end = 8.dp),
+        modifier.testTag(testTag).heightIn(min = 18.dp).background(s.bg, AppShape.sm).padding(start = 6.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -92,11 +92,11 @@ fun AppSegmentedToggle(
     testTag: String = "segmented",
 ) {
     val c = AppTheme.colors
-    Row(modifier.testTag(testTag).height(38.dp).background(c.bgSubtle, AppShape.full).padding(4.dp)) {
+    Row(modifier.testTag(testTag).heightIn(min = 38.dp).background(c.bgSubtle, AppShape.full).padding(4.dp)) {
         options.forEachIndexed { i, label ->
             val sel = i == selectedIndex
             Box(
-                Modifier.weight(1f).height(30.dp).background(if (sel) c.bgDefault else Color.Transparent, AppShape.full)
+                Modifier.weight(1f).heightIn(min = 30.dp).background(if (sel) c.bgDefault else Color.Transparent, AppShape.full)
                     .fadeClickable { onSelect(i) }.testTag("$testTag.$i"),
                 contentAlignment = Alignment.Center,
             ) { DsText(label, AppTextStyles.overline, if (sel) c.textBrand else c.textSecondary, maxLines = 1) }

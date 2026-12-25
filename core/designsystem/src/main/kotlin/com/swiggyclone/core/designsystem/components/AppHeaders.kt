@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -72,7 +72,7 @@ fun AppSectionHeader(
     testTag: String = "section_header",
 ) {
     val c = AppTheme.colors
-    Row(modifier.testTag(testTag).fillMaxWidth().height(28.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(modifier.testTag(testTag).fillMaxWidth().heightIn(min = 28.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         DsText(title, AppTextStyles.titleLarge, c.textPrimary, Modifier.weight(1f), maxLines = 1)
         if (action != null) DsText(action, AppTextStyles.labelMedium, c.textBrand, Modifier.fadeClickable(onClick = onAction).testTag("$testTag.action"))
     }
@@ -132,7 +132,7 @@ fun AppTopAppBar(
 ) {
     val c = AppTheme.colors
     Row(
-        modifier.testTag(testTag).fillMaxWidth().height(56.dp).background(c.bgDefault).padding(horizontal = 12.dp),
+        modifier.testTag(testTag).fillMaxWidth().heightIn(min = 56.dp).background(c.bgDefault).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {

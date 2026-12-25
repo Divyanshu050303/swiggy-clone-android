@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -52,7 +53,7 @@ fun AppBottomNav(
             .drawBehind { drawLine(c.borderDefault, Offset.Zero, Offset(size.width, 0f), 1.dp.toPx()) }
             .navigationBarsPadding(),
     ) {
-        Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             items.forEach { item ->
                 val active = item.key == selectedKey
                 val tint = if (active) c.textBrand else c.textSecondary
@@ -74,7 +75,7 @@ fun AppBottomNav(
 fun AppCartBar(itemCount: Int, onClick: () -> Unit, modifier: Modifier = Modifier, testTag: String = "cart_bar") {
     val c = AppTheme.colors
     Row(
-        modifier.testTag(testTag).fillMaxWidth().height(52.dp).appShadow(AppShadows.floating, AppShape.md)
+        modifier.testTag(testTag).fillMaxWidth().heightIn(min = 52.dp).appShadow(AppShadows.floating, AppShape.md)
             .background(c.statusSuccess, AppShape.md).fadeClickable(pressedAlpha = 0.9f, onClick = onClick).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),

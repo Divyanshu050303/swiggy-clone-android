@@ -16,13 +16,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.swiggyclone.core.designsystem.components.AppButton
+import com.swiggyclone.core.designsystem.layout.contentWidth
+import com.swiggyclone.core.designsystem.preview.AppScreenPreviews
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.feature.auth.ui.components.AuthHeading
 import com.swiggyclone.feature.auth.ui.components.LoginHero
@@ -62,10 +64,11 @@ internal fun LoginContent(
     Column(
         Modifier.fillMaxSize().background(c.bgDefault).imePadding().verticalScroll(rememberScrollState())
             .navigationBarsPadding().testTag("auth_login"),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         LoginHero()
         Column(
-            Modifier.padding(start = 16.dp, end = 16.dp, top = 28.dp, bottom = 24.dp),
+            Modifier.contentWidth().padding(start = 16.dp, end = 16.dp, top = 28.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             AuthHeading(AuthCopy.Login.HEADING)
@@ -99,13 +102,13 @@ internal fun LoginContent(
     }
 }
 
-@Preview(widthDp = 360, heightDp = 800)
+@AppScreenPreviews
 @Composable
 private fun LoginEmptyPreview() {
     AppTheme(darkTheme = false) { LoginContent(LoginUiState(), {}, {}) }
 }
 
-@Preview(widthDp = 360, heightDp = 800)
+@AppScreenPreviews
 @Composable
 private fun LoginFilledPreview() {
     AppTheme(darkTheme = false) { LoginContent(LoginUiState(phone = "9876543210"), {}, {}) }
