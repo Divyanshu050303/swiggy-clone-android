@@ -1,8 +1,8 @@
 [versions]
 
-androidGradlePlugin = "9.3.2"
+androidGradlePlugin = "9.5.3"
 kotlin = "2.3.0"
-ksp = "2.3.4"
+ksp = "2.3.6"
 androidDesugarJdkLibs = "2.1.4"
 
 androidxComposeBom = "2025.09.01"
