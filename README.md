@@ -9,12 +9,48 @@ Coil · Paging 3 · WorkManager · FCM · Crashlytics · JUnit/MockK/Turbine · 
 Macrobenchmark + Baseline Profiles.
 
 Status:
-- **Done:** project setup, generic core infrastructure (network, security, datastore, config…), and the
-  design system (`core/designsystem`: Figma tokens, Figtree, 50 icons, components, catalog).
-- **Placeholder:** every feature is placeholder files only; `feature/home/ui` has a static `HomeScreen`
-  built from design-system components so the app launches into something.
+- **Done:** project setup, generic core infrastructure (network, security, datastore, config…), the
+  design system (`core/designsystem`: Figma tokens, Figtree, 50 icons, components, catalog), and the
+  auth flow (`feature/auth`: splash → location access → login → OTP), responsive from 320dp phones
+  to tablets.
+- **Placeholder:** every other feature is placeholder files only; `feature/home/ui` has a static
+  `HomeScreen` built from design-system components so the app launches into something.
 
 See [How to add a feature](#how-to-add-a-feature) to build one.
+
+## Screenshots
+
+Taken on the `dev` debug build (Pixel-size emulator, 411dp wide).
+
+### Auth flow
+
+| Splash | Location access | Login | OTP |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/auth-splash.png" width="200" alt="Splash screen"> | <img src="docs/screenshots/auth-location.png" width="200" alt="Location access screen"> | <img src="docs/screenshots/auth-login.png" width="200" alt="Login screen"> | <img src="docs/screenshots/auth-otp.png" width="200" alt="OTP screen"> |
+
+### Design system catalog
+
+Open it with
+`adb shell am start -n com.swiggyclone.app.dev.debug/com.swiggyclone.catalog.CatalogActivity`.
+
+| Colour tokens | Type, spacing, radius | Buttons and food controls |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/ds-colors.png" width="220" alt="Colour tokens"> | <img src="docs/screenshots/ds-type-spacing.png" width="220" alt="Typography, spacing and radius"> | <img src="docs/screenshots/ds-buttons.png" width="220" alt="Buttons and food controls"> |
+
+| Cards | Checkout and tracking | Empty and error states |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/ds-cards.png" width="220" alt="Restaurant and offer cards"> | <img src="docs/screenshots/ds-checkout-tracking.png" width="220" alt="Payment options and order tracking"> | <img src="docs/screenshots/ds-states.png" width="220" alt="Empty and error states"> |
+
+### Responsive layout
+
+| Small phone (320dp) | Font scale 1.5× |
+|:---:|:---:|
+| <img src="docs/screenshots/resp-small-phone.png" width="200" alt="Login on a 320dp phone"> | <img src="docs/screenshots/resp-large-font.png" width="200" alt="Login at 1.5x font scale"> |
+
+| Landscape: content capped at 480dp and centred |
+|:---:|
+| <img src="docs/screenshots/resp-landscape-login.png" width="600" alt="Login in landscape"> |
+| <img src="docs/screenshots/resp-landscape-location.png" width="600" alt="Location access in landscape"> |
 
 ## Layout
 
@@ -170,6 +206,16 @@ internal fun RestaurantsContent(state: RestaurantsUiState, onRetry: () -> Unit, 
   `AppTheme.colors` / `AppTheme.typography` / `AppTheme.spacing` / `AppShape`. Never write a hex colour
   or a font in a feature.
 - **Components:** pieces specific to this feature go in `ui/.../components/`.
+- **Responsive layout:** screens must work from 320dp phones to tablets, in landscape and at 1.5×
+  font scale. Use the helpers in `core/designsystem/.../layout/AppLayout.kt`:
+  - `Modifier.contentWidth()` caps content at `AppLayout.MaxContentWidth` (480dp). Put it on the
+    screen's main column and centre the parent.
+  - `screenHeightFraction(fraction, min, max)` sizes heroes and illustrations from the screen height,
+    so they shrink in landscape.
+  - Use `heightIn(min = …)` and `widthIn(…)`, not a fixed `height`/`size`, on anything that holds
+    text. Use `weight(1f)` for rows that have to share the width (for example the OTP boxes).
+  - Annotate previews with `@AppScreenPreviews` (from `.../preview/`) to see phone, small phone,
+    large font, landscape and tablet at once.
 - **Test tags:** every interactive or asserted element gets a `testTag`, for example
   `"restaurants_card_<id>"`.
 - **Checking against the design:** open the catalog to see what the design system has:
@@ -248,7 +294,7 @@ cache and network. Skip this until the feature needs offline support.
       module binding the repository
 - [ ] Tests for the use case, repository, ViewModel and screen
 - [ ] `./gradlew :app:assembleDevDebug` and the module's `testDebugUnitTest` pass
-- [ ] Checked on the emulator against the Figma screen
+- [ ] Checked on the emulator against the Figma screen, and in `@AppScreenPreviews` (small phone, large font, landscape)
 
 ## Setup
 
