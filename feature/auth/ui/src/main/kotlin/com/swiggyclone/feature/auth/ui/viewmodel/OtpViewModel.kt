@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.swiggyclone.core.common.result.AppError
 import com.swiggyclone.core.common.result.AppResult
 import com.swiggyclone.core.security.validation.InputValidator
+import com.swiggyclone.core.ui.text.UiText
 import com.swiggyclone.feature.auth.api.OtpRoute
 import com.swiggyclone.feature.auth.api.domain.usecase.SendOtpUseCase
 import com.swiggyclone.feature.auth.api.domain.usecase.VerifyOtpUseCase
@@ -73,7 +74,7 @@ class OtpViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = sendOtp(phone)) {
                 is AppResult.Success -> {
-                    _uiState.update { it.copy(resending = false, info = AuthCopy.Otp.RESENT) }
+                    _uiState.update { it.copy(resending = false, info = AuthCopy.resent) }
                     startResendTimer(result.data.resendAfterSec)
                 }
                 is AppResult.Failure -> onFailure(result.error, AuthCopy.sendOtpError(result.error))
@@ -81,7 +82,7 @@ class OtpViewModel @Inject constructor(
         }
     }
 
-    private fun onFailure(error: AppError, message: String) {
+    private fun onFailure(error: AppError, message: UiText) {
         val lockSec = error.retryAfterSec?.takeIf { it > 0 }
         _uiState.update { it.copy(verifying = false, resending = false, error = if (lockSec == null) message else null) }
         if (lockSec != null) startLockTimer(lockSec)

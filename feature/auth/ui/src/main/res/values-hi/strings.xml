@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_splash_tagline">निजी लर्निंग क्लोन</string>
+
+    <string name="auth_location_title">लोकेशन एक्सेस की अनुमति दें</string>
+    <string name="auth_location_body">आपके आस-पास के रेस्टोरेंट, डिलीवरी का सही समय और आपके इलाके के ऑफ़र दिखाने के लिए हमें आपकी लोकेशन चाहिए।</string>
+    <string name="auth_location_allow">लोकेशन एक्सेस की अनुमति दें</string>
+    <string name="auth_location_manual">लोकेशन खुद डालें</string>
+
+    <string name="auth_login_heading">लॉग इन या साइन अप करें</string>
+    <string name="auth_login_placeholder">फ़ोन नंबर डालें</string>
+    <string name="auth_login_continue">आगे बढ़ें</string>
+    <string name="auth_login_terms">आगे बढ़ने पर, आप नियम और शर्तें और प्राइवेसी पॉलिसी स्वीकार करते हैं</string>
+    <string name="auth_login_send_failed">OTP नहीं भेजा जा सका। फिर से कोशिश करें।</string>
+    <string name="auth_login_invalid_phone">सही 10 अंकों का मोबाइल नंबर डालें।</string>
+
+    <string name="auth_otp_back">वापस</string>
+    <string name="auth_otp_heading">वेरिफ़िकेशन कोड डालें</string>
+    <string name="auth_otp_sent_to">हमने %1$s पर OTP भेजा है</string>
+    <string name="auth_otp_not_received">OTP नहीं मिला?</string>
+    <string name="auth_otp_resend">OTP फिर से भेजें</string>
+    <string name="auth_otp_resend_in">%1$s में फिर से भेजें</string>
+    <string name="auth_otp_verify">वेरिफ़ाई करें और आगे बढ़ें</string>
+    <string name="auth_otp_verify_failed">OTP वेरिफ़ाई नहीं हो सका। फिर से कोशिश करें।</string>
+    <string name="auth_otp_resent">नया OTP भेज दिया गया है।</string>
+    <string name="auth_otp_locked">बहुत ज़्यादा गलत कोशिशें। %1$s बाद फिर से कोशिश करें।</string>
+    <string name="auth_otp_incomplete">पूरा 6 अंकों का कोड डालें।</string>
+    <string name="auth_otp_incorrect">गलत OTP।</string>
+    <plurals name="auth_otp_attempts_left">
+        <item quantity="one">गलत OTP। %d कोशिश बाकी है।</item>
+        <item quantity="other">गलत OTP। %d कोशिशें बाकी हैं।</item>
+    </plurals>
+</resources>

@@ -13,6 +13,7 @@ data class AppError(
 
     val retryAfterSec: Int? = null,
     val fieldErrors: Map<String, String> = emptyMap(),
+    val meta: Map<String, String> = emptyMap(),
 ) {
 
     val isRetryable: Boolean

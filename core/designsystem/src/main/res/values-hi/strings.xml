@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ds_close">बंद करें</string>
+    <string name="ds_customisable">अपने हिसाब से बदलें</string>
+    <string name="ds_add">जोड़ें</string>
+    <string name="ds_sold_out">स्टॉक खत्म</string>
+    <string name="ds_veg">शाकाहारी</string>
+    <string name="ds_mins">मिनट</string>
+    <string name="ds_add_delivery_instructions">डिलीवरी के निर्देश जोड़ें</string>
+    <string name="ds_view_cart">कार्ट देखें</string>
+    <plurals name="ds_cart_items_added">
+        <item quantity="one">%d आइटम जोड़ा गया</item>
+        <item quantity="other">%d आइटम जोड़े गए</item>
+    </plurals>
+    <string name="ds_back">वापस</string>
+    <string name="ds_tag_bestseller">बेस्टसेलर</string>
+    <string name="ds_tag_free_delivery">फ़्री डिलीवरी</string>
+    <string name="ds_tag_pure_veg">शुद्ध शाकाहारी</string>
+    <string name="ds_tag_bolt">10 मिनट</string>
+    <string name="ds_tag_promoted">प्रमोटेड</string>
+    <string name="ds_nav_food">फ़ूड</string>
+</resources>

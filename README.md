@@ -12,7 +12,7 @@ Status:
 - **Done:** project setup, generic core infrastructure (network, security, datastore, config…), the
   design system (`core/designsystem`: Figma tokens, Figtree, 50 icons, components, catalog), and the
   auth flow (`feature/auth`: splash → location access → login → OTP), responsive from 320dp phones
-  to tablets.
+  to tablets, in English and Hindi.
 - **Placeholder:** every other feature is placeholder files only; `feature/home/ui` has a static
   `HomeScreen` built from design-system components so the app launches into something.
 
@@ -52,6 +52,15 @@ Open it with
 | <img src="docs/screenshots/resp-landscape-login.png" width="600" alt="Login in landscape"> |
 | <img src="docs/screenshots/resp-landscape-location.png" width="600" alt="Location access in landscape"> |
 
+### Hindi
+
+The chip on the Login hero switches between English and हिन्दी. On Android 13+ the language can
+also be set from system Settings → Apps → Swiggy Clone → Language.
+
+| Login (with rule error) | OTP (wrong code) | Components |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/i18n-hi-login.png" width="200" alt="Login in Hindi"> | <img src="docs/screenshots/i18n-hi-otp.png" width="200" alt="OTP in Hindi"> | <img src="docs/screenshots/i18n-hi-components.png" width="200" alt="Cart bar and bottom navigation in Hindi"> |
+
 ## Layout
 
 ```
@@ -72,6 +81,34 @@ feature/<name>/
 Features: auth, home, search, location, restaurant, cart, checkout, payment, tracking, orders,
 support, instamart, dineout, scenes, one (Swiggy One membership), bolt, train, gifting, events,
 offers, notifications, profile.
+
+## Languages
+
+English (default) and Hindi. Per-app language uses AppCompat's `setApplicationLocales`: the choice is
+saved across restarts (also below Android 13), and `app/src/main/res/xml/locales_config.xml` lists
+the languages for the Android 13+ system picker.
+
+- **Strings:** each module keeps its own `res/values/strings.xml` with a matching
+  `res/values-hi/strings.xml`. Prefix keys with the module (`auth_…`, `ds_…`, `core_ui_…`). Brand
+  names (Swiggy, Instamart, Dineout, Scenes) are `translatable="false"`.
+- **Counts:** use `<plurals>` and `pluralStringResource`, never `if (n == 1) "" else "s"`.
+- **ViewModels never hold display strings.** They hold `UiText` (`core/ui/.../text/UiText.kt`):
+  `UiText.Res(R.string.x, args)`, `UiText.Plural(R.plurals.x, count)`, or `UiText.Plain(text)` for
+  text the server already wrote. Screens call `.asString()`. Tests compare `UiText` values, so they
+  don't depend on the language.
+- **Errors:** `AppError.toUiText()` turns the standard error messages into translated strings and
+  shows a server-written message as it is. Every request sends `Accept-Language`, so the server can
+  reply in the user's language. Map your feature's own error codes in its `<Name>Copy` (see
+  `AuthCopy.ruleError`); values like attempts left come through `AppError.meta`.
+- **Changing language:** `LanguageSwitch()` (a chip) or `AppLocales.set(AppLanguage.Hindi)` from
+  `core/ui/.../language/`. The activity is recreated in the new language.
+- **Font:** Figtree has no Devanagari letters; Android falls back to its system Devanagari font.
+- **Test a language from the command line:**
+  `adb shell cmd locale set-app-locales com.swiggyclone.app.dev.debug --locales hi` (use `--locales ""`
+  to go back to the system language).
+
+To add a language: add `values-<code>/strings.xml` to each module, add it to `AppLanguage`,
+`locales_config.xml` and `localeFilters` in `app/build.gradle.kts`.
 
 ## Module rules
 
@@ -150,7 +187,7 @@ All in `feature/restaurant/api/.../domain/`. Plain Kotlin only: no Retrofit, Roo
 data class RestaurantsUiState(
     val loading: Boolean = true,
     val restaurants: List<Restaurant> = emptyList(),
-    val error: String? = null,
+    val error: UiText? = null,
 )
 sealed interface RestaurantsEvent { data class OpenRestaurant(val id: String) : RestaurantsEvent }
 ```
@@ -159,8 +196,8 @@ sealed interface RestaurantsEvent { data class OpenRestaurant(val id: String) : 
   (`canSubmit`, `isEmpty`) are getters on it, not extra fields.
 - **Events:** one-off actions such as navigating or showing a toast. They go through a `Channel`,
   never through the state.
-- **Copy:** user-facing strings go in one `<Name>Copy` object. Map an `AppError` to a message
-  there.
+- **Copy:** text lives in `strings.xml`. A `<Name>Copy` object builds the `UiText` values that need
+  arguments or logic, and maps an `AppError` to a `UiText` (see `AuthCopy`).
 
 `feature/restaurant/ui/.../viewmodel/RestaurantsViewModel.kt`
 
@@ -216,6 +253,9 @@ internal fun RestaurantsContent(state: RestaurantsUiState, onRetry: () -> Unit, 
     text. Use `weight(1f)` for rows that have to share the width (for example the OTP boxes).
   - Annotate previews with `@AppScreenPreviews` (from `.../preview/`) to see phone, small phone,
     large font, landscape and tablet at once.
+- **Text:** no string literals in UI code. Put text in `strings.xml` (English) and
+  `values-hi/strings.xml` (Hindi), read it with `stringResource`, and pass `UiText` from ViewModels.
+  See [Languages](#languages).
 - **Test tags:** every interactive or asserted element gets a `testTag`, for example
   `"restaurants_card_<id>"`.
 - **Checking against the design:** open the catalog to see what the design system has:
@@ -294,7 +334,9 @@ cache and network. Skip this until the feature needs offline support.
       module binding the repository
 - [ ] Tests for the use case, repository, ViewModel and screen
 - [ ] `./gradlew :app:assembleDevDebug` and the module's `testDebugUnitTest` pass
+- [ ] Every user-facing string in `values/strings.xml` and `values-hi/strings.xml`; ViewModels hold `UiText`
 - [ ] Checked on the emulator against the Figma screen, and in `@AppScreenPreviews` (small phone, large font, landscape)
+- [ ] Checked in Hindi (`adb shell cmd locale set-app-locales … --locales hi`): nothing English left, nothing clipped
 
 ## Setup
 

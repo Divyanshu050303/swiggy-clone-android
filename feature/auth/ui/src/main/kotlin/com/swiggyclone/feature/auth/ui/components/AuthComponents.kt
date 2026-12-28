@@ -17,13 +17,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import com.swiggyclone.core.designsystem.layout.screenHeightFraction
 import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.feature.auth.ui.R
-import com.swiggyclone.feature.auth.ui.state.AuthCopy
 
 @Composable
 internal fun LoginHero(modifier: Modifier = Modifier) {
@@ -50,7 +50,7 @@ internal fun AuthHeading(text: String, modifier: Modifier = Modifier) {
 @Composable
 internal fun TermsText(modifier: Modifier = Modifier) {
     Text(
-        text = AuthCopy.Login.TERMS,
+        text = stringResource(R.string.auth_login_terms),
         style = AppTheme.typography.caption,
         color = AppTheme.colors.textTertiary,
         modifier = modifier.testTag("auth_login_terms"),

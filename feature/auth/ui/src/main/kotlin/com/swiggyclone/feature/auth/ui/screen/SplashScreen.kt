@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.swiggyclone.core.designsystem.color.AppColors
@@ -29,7 +30,6 @@ import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.feature.auth.api.domain.model.LaunchDestination
 import com.swiggyclone.feature.auth.ui.R
 import com.swiggyclone.feature.auth.ui.components.StatusBarIcons
-import com.swiggyclone.feature.auth.ui.state.AuthCopy
 import com.swiggyclone.feature.auth.ui.viewmodel.SplashViewModel
 
 @Composable
@@ -60,14 +60,14 @@ internal fun SplashContent(modifier: Modifier = Modifier) {
         ) {
             Image(
                 painter = painterResource(R.drawable.feature_auth_ui_splash_pin),
-                contentDescription = AuthCopy.Splash.BRAND,
+                contentDescription = stringResource(R.string.auth_brand),
                 modifier = Modifier.offset(x = 21.dp, y = 19.dp).size(53.dp),
             )
         }
         Spacer(Modifier.height(16.dp))
-        Text(AuthCopy.Splash.BRAND, style = AppTheme.typography.displayLarge, color = c.textOnDark)
+        Text(stringResource(R.string.auth_brand), style = AppTheme.typography.displayLarge, color = c.textOnDark)
         Spacer(Modifier.weight(288f))
-        Text(AuthCopy.Splash.TAGLINE, style = AppTheme.typography.caption, color = c.textOnDark)
+        Text(stringResource(R.string.auth_splash_tagline), style = AppTheme.typography.caption, color = c.textOnDark)
         Spacer(Modifier.height(44.dp))
     }
 }

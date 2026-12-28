@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_brand" translatable="false">Swiggy</string>
+    <string name="auth_splash_tagline">Private learning clone</string>
+
+    <string name="auth_location_title">Allow location access</string>
+    <string name="auth_location_body">We need your location to show restaurants near you, accurate delivery times and offers available in your area.</string>
+    <string name="auth_location_allow">ALLOW LOCATION ACCESS</string>
+    <string name="auth_location_manual">Enter location manually</string>
+
+    <string name="auth_login_heading">Login or Signup</string>
+    <string name="auth_login_placeholder">Enter phone number</string>
+    <string name="auth_login_continue">CONTINUE</string>
+    <string name="auth_login_terms">By clicking, I accept the Terms &amp; Conditions &amp; Privacy Policy</string>
+    <string name="auth_login_send_failed">Couldn\'t send the OTP. Try again.</string>
+    <string name="auth_login_invalid_phone">Enter a valid 10-digit mobile number.</string>
+
+    <string name="auth_otp_back">Back</string>
+    <string name="auth_otp_heading">Enter verification code</string>
+    <string name="auth_otp_sent_to">We\'ve sent an OTP to %1$s</string>
+    <string name="auth_otp_not_received">Didn\'t receive the OTP?</string>
+    <string name="auth_otp_resend">Resend OTP</string>
+    <string name="auth_otp_resend_in">Resend in %1$s</string>
+    <string name="auth_otp_verify">VERIFY AND PROCEED</string>
+    <string name="auth_otp_verify_failed">Couldn\'t verify the OTP. Try again.</string>
+    <string name="auth_otp_resent">A new OTP has been sent.</string>
+    <string name="auth_otp_locked">Too many incorrect attempts. Try again in %1$s.</string>
+    <string name="auth_otp_incomplete">Enter the full 6-digit code.</string>
+    <string name="auth_otp_incorrect">Incorrect OTP.</string>
+    <plurals name="auth_otp_attempts_left">
+        <item quantity="one">Incorrect OTP. %d attempt left.</item>
+        <item quantity="other">Incorrect OTP. %d attempts left.</item>
+    </plurals>
+</resources>

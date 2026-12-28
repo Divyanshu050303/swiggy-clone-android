@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ds_close">Close</string>
+    <string name="ds_customisable">Customisable</string>
+    <string name="ds_add">ADD</string>
+    <string name="ds_sold_out">SOLD OUT</string>
+    <string name="ds_veg">Veg</string>
+    <string name="ds_mins">mins</string>
+    <string name="ds_add_delivery_instructions">Add delivery instructions</string>
+    <string name="ds_view_cart">View Cart</string>
+    <plurals name="ds_cart_items_added">
+        <item quantity="one">%d item added</item>
+        <item quantity="other">%d items added</item>
+    </plurals>
+    <string name="ds_back">Back</string>
+    <string name="ds_tag_bestseller">Bestseller</string>
+    <string name="ds_tag_free_delivery">Free delivery</string>
+    <string name="ds_tag_pure_veg">Pure veg</string>
+    <string name="ds_tag_bolt">10 mins</string>
+    <string name="ds_tag_promoted">Promoted</string>
+    <string name="ds_nav_swiggy" translatable="false">Swiggy</string>
+    <string name="ds_nav_food">Food</string>
+    <string name="ds_nav_instamart" translatable="false">Instamart</string>
+    <string name="ds_nav_dineout" translatable="false">Dineout</string>
+    <string name="ds_nav_scenes" translatable="false">Scenes</string>
+</resources>

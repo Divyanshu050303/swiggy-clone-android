@@ -24,7 +24,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.swiggyclone.core.designsystem.R
 import com.swiggyclone.core.designsystem.elevation.AppShadows
 import com.swiggyclone.core.designsystem.elevation.appShadow
 import com.swiggyclone.core.designsystem.gradient.AppGradients
@@ -188,7 +190,7 @@ fun AppFoodItemCard(
                 DsImage(imageUrl, Modifier.size(140.dp).alpha(if (outOfStock) 0.5f else 1f), AppShape.lg)
                 AppAddButton(addState, onAdd, Modifier.align(Alignment.BottomCenter), quantity, onIncrement, onDecrement, "$testTag.add")
             }
-            if (customisable) DsText("Customisable", AppTextStyles.caption, c.textTertiary, Modifier.padding(top = 4.dp))
+            if (customisable) DsText(stringResource(R.string.ds_customisable), AppTextStyles.caption, c.textTertiary, Modifier.padding(top = 4.dp))
         }
     }
 }

@@ -29,6 +29,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.res.stringResource
+import com.swiggyclone.feature.auth.ui.R
 import androidx.compose.ui.unit.dp
 import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
@@ -71,10 +73,10 @@ internal fun PhoneField(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text(AuthCopy.Login.COUNTRY_CODE, style = type.bodyLarge, color = c.textPrimary)
+                Text(AuthCopy.COUNTRY_CODE, style = type.bodyLarge, color = c.textPrimary)
                 Box(Modifier.width(1.dp).height(24.dp).background(c.borderDefault))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (phone.isEmpty()) Text(AuthCopy.Login.PLACEHOLDER, style = type.bodyLarge, color = c.textDisabled)
+                    if (phone.isEmpty()) Text(stringResource(R.string.auth_login_placeholder), style = type.bodyLarge, color = c.textDisabled)
                     inner()
                 }
             }

@@ -22,5 +22,6 @@ data class ApiError(
         status = status,
         retryAfterSec = meta["retry_after_sec"]?.toIntOrNull(),
         fieldErrors = fieldErrors,
+        meta = meta,
     )
 }

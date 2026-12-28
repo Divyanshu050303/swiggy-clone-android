@@ -19,7 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.swiggyclone.core.designsystem.R
 import com.swiggyclone.core.designsystem.color.AppPalette
 import com.swiggyclone.core.designsystem.color.GradientColors
 import com.swiggyclone.core.designsystem.gradient.headerBackground
@@ -136,7 +138,7 @@ fun AppTopAppBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        DsIcon(AppIcons.ArrowLeft, 24.dp, c.textPrimary, Modifier.fadeClickable(onClick = onBack).testTag("$testTag.back"), "Back")
+        DsIcon(AppIcons.ArrowLeft, 24.dp, c.textPrimary, Modifier.fadeClickable(onClick = onBack).testTag("$testTag.back"), stringResource(R.string.ds_back))
         Column(Modifier.weight(1f)) {
             DsText(title, AppTextStyles.titleMedium, c.textPrimary, maxLines = 1)
             if (subtitle != null) DsText(subtitle, AppTextStyles.caption, c.textSecondary, maxLines = 1)

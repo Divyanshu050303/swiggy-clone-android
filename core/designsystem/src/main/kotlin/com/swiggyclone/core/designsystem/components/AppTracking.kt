@@ -18,7 +18,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.swiggyclone.core.designsystem.R
 import com.swiggyclone.core.designsystem.icon.AppIcons
 import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
@@ -88,14 +90,14 @@ fun AppTrackingStatusCard(
                 verticalArrangement = Arrangement.Center,
             ) {
                 DsText("$etaMinutes", AppTextStyles.headlineMedium, c.textOnDark)
-                DsText("mins", AppTextStyles.caption, c.textOnDark)
+                DsText(stringResource(R.string.ds_mins), AppTextStyles.caption, c.textOnDark)
             }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(c.borderDefault))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.weight(1f).fadeClickable(onClick = onInstructions).testTag("$testTag.instructions"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 DsIcon(AppIcons.Plus, 18.dp, c.textPrimary)
-                DsText("Add delivery instructions", AppTextStyles.bodySmall, c.textPrimary, maxLines = 1)
+                DsText(stringResource(R.string.ds_add_delivery_instructions), AppTextStyles.bodySmall, c.textPrimary, maxLines = 1)
             }
             Box(Modifier.size(28.dp).background(c.brandSubtle, CircleShape))
             Box(Modifier.size(28.dp).background(c.brandTint, CircleShape).fadeClickable(onClick = onCall).testTag("$testTag.call"), contentAlignment = Alignment.Center) {

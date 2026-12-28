@@ -10,5 +10,7 @@ android {
 dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.core.model)
+    api(projects.core.common)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.appcompat)
 }

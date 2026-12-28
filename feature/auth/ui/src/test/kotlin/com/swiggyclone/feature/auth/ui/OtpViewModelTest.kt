@@ -6,6 +6,8 @@ import com.swiggyclone.core.common.result.AppError
 import com.swiggyclone.core.common.result.AppResult
 import com.swiggyclone.core.common.result.ErrorKind
 import com.swiggyclone.core.testing.MainDispatcherRule
+import com.swiggyclone.core.ui.text.UiText
+import com.swiggyclone.core.ui.R as CoreUiR
 import com.swiggyclone.feature.auth.api.domain.model.AuthErrorCode
 import com.swiggyclone.feature.auth.api.domain.model.OtpChallenge
 import com.swiggyclone.feature.auth.api.domain.usecase.SendOtpUseCase
@@ -55,7 +57,10 @@ class OtpViewModelTest {
 
     @Test fun `wrong code shows the attempts message, keeps the digits and marks the boxes red`() = runTest(mainDispatcherRule.testDispatcher) {
         coEvery { verifyOtp(PHONE, "482019") } returns AppResult.Failure(
-            AppError(ErrorKind.Validation, "Incorrect OTP. 2 attempts left.", code = AuthErrorCode.INVALID_CODE, status = 400),
+            AppError(
+                ErrorKind.Validation, "Incorrect OTP. 2 attempts left.", code = AuthErrorCode.INVALID_CODE, status = 400,
+                meta = mapOf("attempts_left" to "2"),
+            ),
         )
         val vm = viewModel()
         vm.onCodeChange("482019")
@@ -63,7 +68,7 @@ class OtpViewModelTest {
         vm.verify()
 
         val state = vm.uiState.value
-        assertEquals("Incorrect OTP. 2 attempts left.", state.message)
+        assertEquals(UiText.Plural(R.plurals.auth_otp_attempts_left, 2), state.message)
         assertTrue(state.isError)
         assertEquals("482019", state.code)
         assertFalse(state.verifying)
@@ -84,7 +89,7 @@ class OtpViewModelTest {
 
         assertEquals(60, vm.uiState.value.lockedForSec)
         assertFalse(vm.uiState.value.canVerify)
-        assertEquals("Too many incorrect attempts. Try again in 01:00.", vm.uiState.value.message)
+        assertEquals(UiText.Res(R.string.auth_otp_locked, listOf("01:00")), vm.uiState.value.message)
         advanceTimeBy(60_001)
         assertEquals(0, vm.uiState.value.lockedForSec)
         assertTrue(vm.uiState.value.canVerify)
@@ -117,7 +122,7 @@ class OtpViewModelTest {
         coVerify(exactly = 1) { sendOtp(PHONE) }
         assertEquals(30, vm.uiState.value.resendInSec)
         assertEquals("", vm.uiState.value.code)
-        assertEquals("A new OTP has been sent.", vm.uiState.value.message)
+        assertEquals(UiText.Res(R.string.auth_otp_resent), vm.uiState.value.message)
         assertFalse(vm.uiState.value.isError)
     }
 
@@ -128,7 +133,7 @@ class OtpViewModelTest {
 
         vm.verify()
 
-        assertEquals("You're offline. Check your connection and try again.", vm.uiState.value.message)
+        assertEquals(UiText.Res(CoreUiR.string.core_ui_error_offline), vm.uiState.value.message)
         assertTrue(vm.uiState.value.canVerify)
     }
 

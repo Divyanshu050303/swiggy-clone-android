@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,7 +41,6 @@ import com.swiggyclone.core.designsystem.preview.AppScreenPreviews
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.feature.auth.ui.R
 import com.swiggyclone.feature.auth.ui.components.StatusBarIcons
-import com.swiggyclone.feature.auth.ui.state.AuthCopy
 import com.swiggyclone.feature.auth.ui.state.LocationAccessEvent
 import com.swiggyclone.feature.auth.ui.state.LocationAccessUiState
 import com.swiggyclone.feature.auth.ui.viewmodel.LocationAccessViewModel
@@ -100,7 +100,7 @@ internal fun LocationAccessContent(
             }
             Spacer(Modifier.height(16.dp))
             Text(
-                AuthCopy.Location.TITLE,
+                stringResource(R.string.auth_location_title),
                 style = type.headlineLarge,
                 color = c.textPrimary,
                 textAlign = TextAlign.Center,
@@ -108,7 +108,7 @@ internal fun LocationAccessContent(
             )
             Spacer(Modifier.height(16.dp))
             Text(
-                AuthCopy.Location.BODY,
+                stringResource(R.string.auth_location_body),
                 style = type.bodyMedium,
                 color = c.textSecondary,
                 textAlign = TextAlign.Center,
@@ -120,13 +120,13 @@ internal fun LocationAccessContent(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             AppButton(
-                text = AuthCopy.Location.ALLOW,
+                text = stringResource(R.string.auth_location_allow),
                 onClick = onAllow,
                 enabled = !state.requesting,
                 testTag = "auth_location_allow",
             )
             AppButton(
-                text = AuthCopy.Location.MANUAL,
+                text = stringResource(R.string.auth_location_manual),
                 onClick = onManual,
                 type = AppButtonType.Tertiary,
                 enabled = !state.requesting,

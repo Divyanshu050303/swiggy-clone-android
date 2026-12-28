@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_ui_error_offline">आप ऑफ़लाइन हैं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="core_ui_error_timeout">लोड नहीं हो सका। अपना कनेक्शन जाँचें।</string>
+    <string name="core_ui_error_unauthorized">आपका सेशन खत्म हो गया है। फिर से लॉग इन करें।</string>
+    <string name="core_ui_error_forbidden">आपके पास इसकी अनुमति नहीं है।</string>
+    <string name="core_ui_error_not_found">यह आइटम अब मौजूद नहीं है।</string>
+    <string name="core_ui_error_conflict">इसमें बीच में बदलाव हुआ है। रिफ़्रेश करके फिर से कोशिश करें।</string>
+    <string name="core_ui_error_validation">हाइलाइट किए गए फ़ील्ड जाँचें और फिर से कोशिश करें।</string>
+    <string name="core_ui_error_rate_limited">बहुत ज़्यादा कोशिशें हो गईं। कुछ देर बाद फिर से कोशिश करें।</string>
+    <string name="core_ui_error_server">हमारी तरफ़ से कुछ गड़बड़ हो गई। फिर से कोशिश करें।</string>
+    <string name="core_ui_error_unknown">कुछ गड़बड़ हो गई। फिर से कोशिश करें।</string>
+    <string name="core_ui_language_switch_to">भाषा बदलकर %1$s करें</string>
+</resources>
