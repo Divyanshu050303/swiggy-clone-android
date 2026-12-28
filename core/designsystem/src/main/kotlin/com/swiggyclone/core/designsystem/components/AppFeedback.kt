@@ -28,8 +28,10 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.swiggyclone.core.designsystem.R
 import com.swiggyclone.core.designsystem.elevation.AppShadows
 import com.swiggyclone.core.designsystem.elevation.appShadow
 import com.swiggyclone.core.designsystem.icon.AppIcons
@@ -114,7 +116,7 @@ fun AppBottomSheet(
                 if (subtitle != null) DsText(subtitle, AppTextStyles.bodySmall, c.textSecondary)
             }
             Box(Modifier.size(32.dp).background(c.bgSubtle, CircleShape).fadeClickable(onClick = onClose).testTag("$testTag.close"), contentAlignment = Alignment.Center) {
-                DsIcon(AppIcons.Close, 18.dp, c.textPrimary, contentDescription = "Close")
+                DsIcon(AppIcons.Close, 18.dp, c.textPrimary, contentDescription = stringResource(R.string.ds_close))
             }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(c.borderDefault))

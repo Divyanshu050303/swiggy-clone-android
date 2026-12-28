@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_ui_error_offline">You\'re offline. Check your connection and try again.</string>
+    <string name="core_ui_error_timeout">Couldn\'t load. Check your connection.</string>
+    <string name="core_ui_error_unauthorized">Your session has ended. Log in again.</string>
+    <string name="core_ui_error_forbidden">You don\'t have access to this.</string>
+    <string name="core_ui_error_not_found">This item no longer exists.</string>
+    <string name="core_ui_error_conflict">This changed in the meantime. Refresh and try again.</string>
+    <string name="core_ui_error_validation">Check the highlighted fields and try again.</string>
+    <string name="core_ui_error_rate_limited">Too many attempts. Try again later.</string>
+    <string name="core_ui_error_server">Something went wrong on our side. Try again.</string>
+    <string name="core_ui_error_unknown">Something went wrong. Try again.</string>
+    <string name="core_ui_language_switch_to">Change language to %1$s</string>
+</resources>

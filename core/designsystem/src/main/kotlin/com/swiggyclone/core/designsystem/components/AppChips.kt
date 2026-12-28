@@ -16,7 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.swiggyclone.core.designsystem.R
 import com.swiggyclone.core.designsystem.icon.AppIcons
 import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
@@ -59,11 +61,11 @@ fun AppTag(type: AppTagType, modifier: Modifier = Modifier, label: String? = nul
     val c = AppTheme.colors
     data class Spec(val bg: Color, val fg: Color, val icon: Int?, val text: String)
     val s = when (type) {
-        AppTagType.Bestseller -> Spec(c.statusWarningSubtle, c.statusWarning, AppIcons.Star, "Bestseller")
-        AppTagType.FreeDelivery -> Spec(c.bgSubtle, c.textPrimary, AppIcons.One, "Free delivery")
-        AppTagType.PureVeg -> Spec(c.statusSuccessSubtle, c.foodVeg, AppIcons.Leaf, "Pure veg")
-        AppTagType.Bolt -> Spec(c.brandSubtle, c.textBrand, AppIcons.Bolt, "10 mins")
-        AppTagType.Promoted -> Spec(c.bgSubtle, c.textTertiary, null, "Promoted")
+        AppTagType.Bestseller -> Spec(c.statusWarningSubtle, c.statusWarning, AppIcons.Star, stringResource(R.string.ds_tag_bestseller))
+        AppTagType.FreeDelivery -> Spec(c.bgSubtle, c.textPrimary, AppIcons.One, stringResource(R.string.ds_tag_free_delivery))
+        AppTagType.PureVeg -> Spec(c.statusSuccessSubtle, c.foodVeg, AppIcons.Leaf, stringResource(R.string.ds_tag_pure_veg))
+        AppTagType.Bolt -> Spec(c.brandSubtle, c.textBrand, AppIcons.Bolt, stringResource(R.string.ds_tag_bolt))
+        AppTagType.Promoted -> Spec(c.bgSubtle, c.textTertiary, null, stringResource(R.string.ds_tag_promoted))
     }
     Row(
         modifier.testTag(testTag).heightIn(min = 18.dp).background(s.bg, AppShape.sm).padding(start = 6.dp, end = 8.dp),

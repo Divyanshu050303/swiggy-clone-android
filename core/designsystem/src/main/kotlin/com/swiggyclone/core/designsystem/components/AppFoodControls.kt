@@ -22,8 +22,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.swiggyclone.core.designsystem.R
 import com.swiggyclone.core.designsystem.icon.AppIcons
 import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
@@ -54,7 +56,7 @@ fun AppAddButton(
                 Modifier.fillMaxHeight().fadeClickable(onClick = onAdd).testTag("$testTag.add"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                DsText("ADD", AppTextStyles.labelLarge, c.foodAdd)
+                DsText(stringResource(R.string.ds_add), AppTextStyles.labelLarge, c.foodAdd)
                 DsIcon(AppIcons.Plus, 12.dp, c.foodAdd, Modifier.padding(start = 2.dp))
             }
             AppAddButtonState.Added -> {
@@ -64,7 +66,7 @@ fun AppAddButton(
                 }
                 DsIcon(AppIcons.Plus, 18.dp, c.foodAdd, Modifier.fadeClickable(onClick = onIncrement).testTag("$testTag.increment"))
             }
-            AppAddButtonState.SoldOut -> DsText("SOLD OUT", AppTextStyles.labelMedium, c.textDisabled)
+            AppAddButtonState.SoldOut -> DsText(stringResource(R.string.ds_sold_out), AppTextStyles.labelMedium, c.textDisabled)
         }
     }
 }
@@ -148,7 +150,7 @@ fun AppVegToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier:
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        DsText("Veg", AppTextStyles.overline, c.textPrimary)
+        DsText(stringResource(R.string.ds_veg), AppTextStyles.overline, c.textPrimary)
         Box(
             Modifier.size(28.dp, 14.dp).background(if (checked) c.foodVeg else c.borderStrong, RoundedCornerShape(7.dp)).padding(2.dp),
             contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart,

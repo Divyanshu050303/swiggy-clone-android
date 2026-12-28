@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,6 +39,9 @@ import com.swiggyclone.core.designsystem.layout.contentWidth
 import com.swiggyclone.core.designsystem.preview.AppScreenPreviews
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.security.validation.InputValidator
+import com.swiggyclone.core.ui.text.UiText
+import com.swiggyclone.core.ui.text.asString
+import com.swiggyclone.feature.auth.ui.R
 import com.swiggyclone.feature.auth.ui.components.StatusBarIcons
 import com.swiggyclone.feature.auth.ui.state.AuthCopy
 import com.swiggyclone.feature.auth.ui.state.OtpEvent
@@ -89,14 +93,14 @@ internal fun OtpContent(
             Modifier.align(Alignment.Start).size(48.dp).clickable(role = Role.Button, onClick = onBack).testTag("auth_otp_back"),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(AppIcons.ArrowLeft), contentDescription = "Back", tint = c.textPrimary, modifier = Modifier.size(24.dp))
+            Icon(painterResource(AppIcons.ArrowLeft), contentDescription = stringResource(R.string.auth_otp_back), tint = c.textPrimary, modifier = Modifier.size(24.dp))
         }
         Column(Modifier.weight(1f).contentWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
             Spacer(Modifier.height(24.dp))
-            Text(AuthCopy.Otp.HEADING, style = type.headlineLarge, color = c.textPrimary)
+            Text(stringResource(R.string.auth_otp_heading), style = type.headlineLarge, color = c.textPrimary)
             Spacer(Modifier.height(12.dp))
             Text(
-                AuthCopy.Otp.sentTo(state.phone),
+                AuthCopy.sentTo(state.phone).asString(),
                 style = type.bodyMedium,
                 color = c.textSecondary,
                 modifier = Modifier.testTag("auth_otp_sent_to"),
@@ -115,7 +119,7 @@ internal fun OtpContent(
             state.message?.let {
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    text = it,
+                    text = it.asString(),
                     style = type.bodySmall,
                     color = if (state.isError) c.statusError else c.statusSuccess,
                     modifier = Modifier.testTag("auth_otp_message"),
@@ -123,17 +127,17 @@ internal fun OtpContent(
             }
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(AuthCopy.Otp.NOT_RECEIVED, style = type.bodySmall, color = c.textSecondary)
+                Text(stringResource(R.string.auth_otp_not_received), style = type.bodySmall, color = c.textSecondary)
                 if (state.resendInSec > 0) {
                     Text(
-                        AuthCopy.Otp.resendIn(state.resendInSec),
+                        AuthCopy.resendIn(state.resendInSec).asString(),
                         style = type.labelMedium,
                         color = c.textTertiary,
                         modifier = Modifier.testTag("auth_otp_resend_timer"),
                     )
                 } else {
                     Text(
-                        AuthCopy.Otp.RESEND,
+                        stringResource(R.string.auth_otp_resend),
                         style = type.labelMedium,
                         color = if (state.canResend) c.textBrand else c.textDisabled,
                         modifier = Modifier.clickable(enabled = state.canResend, role = Role.Button, onClick = onResend)
@@ -143,7 +147,7 @@ internal fun OtpContent(
             }
         }
         AppButton(
-            text = AuthCopy.Otp.VERIFY,
+            text = stringResource(R.string.auth_otp_verify),
             onClick = onVerify,
             enabled = state.canVerify || state.verifying,
             loading = state.verifying,
@@ -168,7 +172,7 @@ private fun OtpPreview() {
 private fun OtpErrorPreview() {
     AppTheme(darkTheme = false) {
         OtpContent(
-            OtpUiState(phone = "9876543210", code = "482019", resendInSec = 0, error = "Incorrect OTP. 2 attempts left."),
+            OtpUiState(phone = "9876543210", code = "482019", resendInSec = 0, error = UiText.Plural(R.plurals.auth_otp_attempts_left, 2)),
             {}, {}, {}, {}, autoFocus = false,
         )
     }

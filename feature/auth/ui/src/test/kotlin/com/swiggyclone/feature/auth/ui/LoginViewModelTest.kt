@@ -5,10 +5,11 @@ import com.swiggyclone.core.common.result.AppError
 import com.swiggyclone.core.common.result.AppResult
 import com.swiggyclone.core.common.result.ErrorKind
 import com.swiggyclone.core.testing.MainDispatcherRule
-import com.swiggyclone.feature.auth.api.domain.model.AuthRuleMessage
+import com.swiggyclone.core.ui.text.UiText
 import com.swiggyclone.feature.auth.api.domain.model.OtpChallenge
 import com.swiggyclone.feature.auth.api.domain.usecase.SendOtpUseCase
 import com.swiggyclone.feature.auth.ui.state.LoginEvent
+import com.swiggyclone.core.ui.R as CoreUiR
 import com.swiggyclone.feature.auth.ui.viewmodel.LoginViewModel
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -42,7 +43,7 @@ class LoginViewModelTest {
         val viewModel = LoginViewModel(sendOtp)
         viewModel.onPhoneChange("1234567890")
         assertFalse(viewModel.uiState.value.canSubmit)
-        assertEquals(AuthRuleMessage.INVALID_PHONE, viewModel.uiState.value.error)
+        assertEquals(UiText.Res(R.string.auth_login_invalid_phone), viewModel.uiState.value.error)
     }
 
     @Test fun `submit with an invalid number does not call the backend`() = runTest {
@@ -78,9 +79,19 @@ class LoginViewModelTest {
 
         viewModel.submit()
 
-        assertEquals("You're offline. Check your connection and try again.", viewModel.uiState.value.error)
+        assertEquals(UiText.Res(CoreUiR.string.core_ui_error_offline), viewModel.uiState.value.error)
         assertEquals("9876543210", viewModel.uiState.value.phone)
         assertTrue(viewModel.uiState.value.canSubmit)
+    }
+
+    @Test fun `a message the server wrote itself is shown as it is`() = runTest {
+        coEvery { sendOtp(any()) } returns AppResult.Failure(AppError(ErrorKind.Forbidden, "Number blocked by support"))
+        val viewModel = LoginViewModel(sendOtp)
+        viewModel.onPhoneChange("9876543210")
+
+        viewModel.submit()
+
+        assertEquals(UiText.Plain("Number blocked by support"), viewModel.uiState.value.error)
     }
 
     @Test fun `server error shows the generic send failure`() = runTest {
@@ -90,6 +101,6 @@ class LoginViewModelTest {
 
         viewModel.submit()
 
-        assertEquals("Couldn't send the OTP. Try again.", viewModel.uiState.value.error)
+        assertEquals(UiText.Res(R.string.auth_login_send_failed), viewModel.uiState.value.error)
     }
 }

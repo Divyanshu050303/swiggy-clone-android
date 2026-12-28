@@ -2,16 +2,16 @@ package com.swiggyclone.feature.auth.ui.state
 
 import com.swiggyclone.core.security.validation.InputValidator
 import com.swiggyclone.core.security.validation.InputValidator.PhoneValidity
-import com.swiggyclone.feature.auth.api.domain.model.AuthRuleMessage
+import com.swiggyclone.core.ui.text.UiText
 
 data class LoginUiState(
     val phone: String = "",
     val loading: Boolean = false,
-    val serverError: String? = null,
+    val serverError: UiText? = null,
 ) {
     val validity: PhoneValidity get() = InputValidator.validatePhone(phone)
 
-    val error: String? get() = serverError ?: AuthRuleMessage.INVALID_PHONE.takeIf { validity == PhoneValidity.Invalid }
+    val error: UiText? get() = serverError ?: AuthCopy.invalidPhone.takeIf { validity == PhoneValidity.Invalid }
 
     val canSubmit: Boolean get() = validity == PhoneValidity.Valid && !loading
 }

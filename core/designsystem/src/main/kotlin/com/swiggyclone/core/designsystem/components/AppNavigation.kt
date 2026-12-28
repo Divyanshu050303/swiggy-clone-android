@@ -1,6 +1,7 @@
 package com.swiggyclone.core.designsystem.components
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,7 +22,10 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.swiggyclone.core.designsystem.R
 import com.swiggyclone.core.designsystem.elevation.AppShadows
 import com.swiggyclone.core.designsystem.elevation.appShadow
 import com.swiggyclone.core.designsystem.icon.AppIcons
@@ -29,14 +33,14 @@ import com.swiggyclone.core.designsystem.shapes.AppShape
 import com.swiggyclone.core.designsystem.theme.AppTheme
 import com.swiggyclone.core.designsystem.typography.AppTextStyles
 
-data class AppBottomNavItem(val key: String, val label: String, @DrawableRes val icon: Int)
+data class AppBottomNavItem(val key: String, @StringRes val label: Int, @DrawableRes val icon: Int)
 
 val DefaultBottomNavItems: List<AppBottomNavItem> = listOf(
-    AppBottomNavItem("swiggy", "Swiggy", AppIcons.Home),
-    AppBottomNavItem("food", "Food", AppIcons.Food),
-    AppBottomNavItem("instamart", "Instamart", AppIcons.Bag),
-    AppBottomNavItem("dineout", "Dineout", AppIcons.Dineout),
-    AppBottomNavItem("scenes", "Scenes", AppIcons.Ticket),
+    AppBottomNavItem("swiggy", R.string.ds_nav_swiggy, AppIcons.Home),
+    AppBottomNavItem("food", R.string.ds_nav_food, AppIcons.Food),
+    AppBottomNavItem("instamart", R.string.ds_nav_instamart, AppIcons.Bag),
+    AppBottomNavItem("dineout", R.string.ds_nav_dineout, AppIcons.Dineout),
+    AppBottomNavItem("scenes", R.string.ds_nav_scenes, AppIcons.Ticket),
 )
 
 @Composable
@@ -64,7 +68,7 @@ fun AppBottomNav(
                 ) {
                     Box(Modifier.size(28.dp, 3.dp).background(if (active) c.brandPrimary else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(2.dp)))
                     DsIcon(item.icon, 24.dp, tint)
-                    DsText(item.label, AppTextStyles.labelMedium, tint, maxLines = 1)
+                    DsText(stringResource(item.label), AppTextStyles.labelMedium, tint, maxLines = 1)
                 }
             }
         }
@@ -80,8 +84,8 @@ fun AppCartBar(itemCount: Int, onClick: () -> Unit, modifier: Modifier = Modifie
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        DsText("$itemCount item${if (itemCount == 1) "" else "s"} added", AppTextStyles.labelLarge, c.textOnDark, Modifier.weight(1f))
-        DsText("View Cart", AppTextStyles.labelLarge, c.textOnDark)
+        DsText(pluralStringResource(R.plurals.ds_cart_items_added, itemCount, itemCount), AppTextStyles.labelLarge, c.textOnDark, Modifier.weight(1f))
+        DsText(stringResource(R.string.ds_view_cart), AppTextStyles.labelLarge, c.textOnDark)
         DsIcon(AppIcons.Bag, 20.dp, c.textOnDark)
     }
 }
